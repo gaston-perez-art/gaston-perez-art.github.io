@@ -145,6 +145,7 @@ a:hover .more::after { margin-left: 4px; }
 .proj-media { background: var(--bg2); aspect-ratio: 4 / 3.4; display: flex; align-items: flex-end; justify-content: center; padding: 28px 28px 0; overflow: hidden; }
 .proj-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .proj-body p { margin: 0; color: var(--fg2); font-size: 15.5px; }
+.proj-body .proj-k { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
 .proj-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .proj h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.01em; }
 

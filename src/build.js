@@ -20,7 +20,7 @@ const UI = {
     skip: 'Ir al contenido', inicio: 'Inicio', nav: ['Trabajo', 'Proyectos', 'Sobre mí'], contacto: 'Contacto', principal: 'Principal',
     tema: 'Cambiar entre modo claro y oscuro',
     footBig: '¿Construimos algo?', footNota: 'Este sitio también lo construí yo: HTML y CSS generados desde un archivo de contenido.', codigo: 'Código',
-    leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', tradeoff: 'A cambio',
+    leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', paraCliente: 'Para un cliente', tradeoff: 'A cambio',
     herramientas: 'Herramientas', siguiente: 'Siguiente', trabajo: 'Trabajo', proyectos: 'Proyectos',
     notaEmpresa: 'Contado sin pantallas ni datos internos: la interfaz de la portada es una ilustración. Las métricas son las que comparto públicamente en mi perfil.',
     avail: 'Buenos Aires · abierto a nuevas conversaciones', verCasos: 'Ver casos', verConstrui: 'Ver lo que construí', empresas: 'Empresas', impacto: 'Impacto',
@@ -46,7 +46,7 @@ const UI = {
     skip: 'Skip to content', inicio: 'Home', nav: ['Work', 'Projects', 'About'], contacto: 'Contact', principal: 'Main',
     tema: 'Switch between light and dark mode',
     footBig: 'Shall we build something?', footNota: 'I built this site too: HTML and CSS generated from a content file.', codigo: 'Code',
-    leerCaso: 'Read the case', verProyecto: 'See the project', tradeoff: 'The cost',
+    leerCaso: 'Read the case', verProyecto: 'See the project', paraCliente: 'For a client', tradeoff: 'The cost',
     herramientas: 'Tools', siguiente: 'Next', trabajo: 'Work', proyectos: 'Projects',
     notaEmpresa: 'Told without internal screens or data: the interface on the cover is an illustration. The metrics are the ones I share publicly on my profile.',
     avail: 'Buenos Aires · open to new conversations', verCasos: 'See cases', verConstrui: 'See what I built', empresas: 'Companies', impacto: 'Impact',
@@ -285,6 +285,7 @@ ${body}
     return `<a class="proj rev${cls}" href="proyectos/${c.slug}.html">
   <div class="proj-media tinte" style="view-transition-name:shot-${c.slug};${tinte(c.slug)}">${arte(c, assets(base))}</div>
   <div class="proj-body">
+    ${c.cliente ? `<p class="proj-k">${t.paraCliente}</p>` : ''}
     <div class="proj-top"><h3>${esc(c.nombre)}</h3><span class="badge ${c.estado[0]}">${esc(c.estado[1])}</span></div>
     <p>${esc(c.corto)}</p>
     <span class="more">${t.verProyecto}</span>
@@ -315,7 +316,7 @@ ${body}
     const body = `<article class="cs">
   <header class="cs-head w">
     <a class="back" href="../index.html#${carpeta}">← ${c.tipo === 'empresa' ? t.trabajo : t.proyectos}</a>
-    <p class="eyebrow">${esc(c.nombre)} · ${esc(c.periodo)}${c.estado ? ` · <span class="badge ${c.estado[0]}">${esc(c.estado[1])}</span>` : ''}</p>
+    <p class="eyebrow">${c.cliente ? `${t.paraCliente} · ` : ''}${esc(c.nombre)} · ${esc(c.periodo)}${c.estado ? ` · <span class="badge ${c.estado[0]}">${esc(c.estado[1])}</span>` : ''}</p>
     <h1>${esc(c.titulo)}</h1>
     <p class="lede">${esc(c.bajada)}</p>
     ${c.links && c.links.length ? `<p class="cta-row">${c.links.map(([x, h], k) => `<a class="btn${k ? ' btn-ghost' : ''}" href="${h}">${esc(x)} ↗</a>`).join('')}</p>` : ''}
