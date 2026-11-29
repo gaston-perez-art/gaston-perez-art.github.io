@@ -9,7 +9,7 @@ Senior Product Manager con ocho años construyendo producto en Mercado Libre, Ra
 | Proyecto | Qué es | Estado | Links |
 |---|---|---|---|
 | **donAR** | Colectas solidarias P2P donde el dinero va directo de persona a persona | Demo web en vivo | [demo](https://gaston-perez-art.github.io/donAR/) · [código](https://github.com/gaston-perez-art/donAR) |
-| **Recorridas SyH** | Recorridas de seguridad e higiene de una planta de Biogénesis Bagó: del papel al celular, PDF por mail y datos para Power BI | Prueba de concepto | código privado (herramienta interna del cliente) |
+| **Recorridas SyH** | Recorridas de seguridad e higiene de una planta de Biogénesis Bagó: del papel al celular, PDF por mail y datos para Power BI | En uso diario | código privado (herramienta interna del cliente) |
 | **Billetera Hogar** | Gastos de una pareja en tres toques, repartidos según lo que gana cada uno | En uso | [demo](https://gaston-perez-art.github.io/demos/billetera/) · [código](https://github.com/gaston-perez-art/billetera-hogar) |
 | **Heart** | Control diario de medicación para un familiar, con vista para la familia | En uso diario | código privado (datos de salud) |
 | **Tecla** | Servicio técnico y soporte a docentes bonaerenses, serverless de costo cero | En vivo, validando | [sitio](https://www.somostecla.com) · [código](https://github.com/gaston-perez-art/tecla) |

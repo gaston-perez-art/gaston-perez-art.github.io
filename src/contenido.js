@@ -268,7 +268,7 @@ const CASOS = [
     tipo: 'propio',
     nombre: 'Recorridas SyH',
     periodo: '2026',
-    estado: ['poc', 'Prueba de concepto'],
+    estado: ['live', 'En uso diario'],
     arte: 'recorridas',
     corto: 'Las inspecciones de seguridad e higiene de una planta de Biogénesis Bagó, del papel al celular y a Power BI.',
     titulo: 'Del formulario en papel al dashboard, con costo cero',
@@ -278,7 +278,7 @@ const CASOS = [
     meta: [
       ['Rol', 'Producto, diseño y desarrollo'],
       ['Cliente', 'Biogénesis Bagó, Seguridad e Higiene de la Planta Monte Grande'],
-      ['Estado', 'Prueba de concepto probada en local, lista para desplegar'],
+      ['Estado', 'En producción. Bagó la usa todos los días desde el 29 de noviembre de 2026'],
       ['Stack', 'JavaScript sin frameworks · jsPDF · Vercel · APIs de Drive, Sheets y Gmail · Power BI'],
     ],
     cuerpo: [
@@ -288,7 +288,7 @@ const CASOS = [
       ['decision', 'El informe se arma en el celular', 'El PDF, con resumen, detalle por bloque y anexo de fotos, se genera en el dispositivo del inspector. El servidor no hace trabajo pesado y, si el envío falla, el inspector descarga el PDF y no pierde la recorrida. Las fotos se comprimen antes, a unos 200 KB cada una, para entrar en el límite de 4,5 MB por envío.'],
       ['decision', 'Los datos, pensados para el dashboard desde el primer día', 'Cada recorrida escribe en una planilla una fila con el resumen y 28 filas, una por ítem. Ese formato largo es el que Power BI necesita para cruzar sector por ítem, rankear lo que no se cumple y listar cada desvío con su informe.', 'La fórmula de cumplimiento todavía no está acordada. Propuse que un cumplimiento parcial valga medio punto y que lo que no aplica quede afuera. Hasta validarla con el cliente, la app no colorea el porcentaje.'],
       ['decision', 'Un reintento no duplica nada', 'Cada recorrida tiene un identificador: si el celular reintenta el envío, no se crea otra fila ni sale otro mail. El borrador, fotos incluidas, queda guardado en el equipo y sobrevive a una recarga.'],
-      ['decision', 'Lista para mudarse a Microsoft 365', 'El prototipo del cliente ya hablaba de SharePoint y Power Automate. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login. Estimé unos 3 días de desarrollo y entre 2 y 4 semanas en total, según los tiempos de IT.', 'La prueba corre en el plan gratuito de Vercel, que es para uso no comercial. Es un riesgo aceptado y avisado al cliente para la POC; la mudanza lo resuelve para producción.'],
+      ['decision', 'Lista para mudarse a Microsoft 365', 'El prototipo del cliente ya hablaba de SharePoint y Power Automate. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login. Estimé unos 3 días de desarrollo y entre 2 y 4 semanas en total, según los tiempos de IT.', 'Hoy corre en el plan gratuito de Vercel, que es para uso no comercial. Es un riesgo aceptado y avisado al cliente; la mudanza a Microsoft lo resuelve.'],
       ['h', 'Qué construí'],
       ['lista', [
         'Formulario en tres pasos: datos de la recorrida, evaluación por bloques con el avance en vivo, y revisión con firmas.',

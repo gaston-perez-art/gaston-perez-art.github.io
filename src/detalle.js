@@ -30,7 +30,7 @@ const es = {
       ['Problema', 'Las recorridas de seguridad e higiene se completan a mano, y el cliente ahora quiere medir el cumplimiento: qué no se cumple, en qué sector y con qué frecuencia.'],
       ['Para quién', 'Los inspectores de SyH que recorren la planta, y quienes reciben el informe y siguen los desvíos.'],
       ['Qué resuelve', 'La recorrida se carga en el celular, el informe en PDF con fotos sale por mail y cada respuesta queda en una planilla que lee Power BI.'],
-      ['Estado', 'Prueba de concepto probada de punta a punta en local, en celular y con Google simulado. Falta conectarla a la cuenta de Google del proyecto y publicarla.'],
+      ['Estado', 'En producción: Bagó la usa todos los días desde el 29 de noviembre de 2026.'],
     ],
     funciones: [
       ['Inspector', ['Cargar fecha, sector, local, inspector y responsable', 'Evaluar cada ítem: cumple, cumple parcial, no cumple o no aplica', 'Sumar una observación y hasta 3 fotos por ítem', 'Pasar de bloque con pendientes y ver cuántos faltan', 'Revisar los desvíos, firmar y enviar', 'Retomar un borrador, o descargar el PDF si el envío falla']],
@@ -172,7 +172,7 @@ const en = {
       ['Problem', 'Health and safety inspections are filled in by hand, and the client now wants to measure compliance: what fails, in which sector and how often.'],
       ['Who it is for', 'The H&S inspectors who walk the plant, and the people who get the report and follow up on findings.'],
       ['What it solves', 'The inspection is entered on a phone, a PDF report with photos goes out by email and every answer lands in a spreadsheet Power BI reads.'],
-      ['Status', 'Proof of concept tested end to end locally, on phones and with Google simulated. It still has to be connected to the project’s Google account and published.'],
+      ['Status', 'In production: Bagó has used it every day since November 29, 2026.'],
     ],
     funciones: [
       ['Inspector', ['Enter date, sector, area, inspector and person in charge', 'Rate each item: complies, partly complies, fails or not applicable', 'Add a note and up to 3 photos per item', 'Move on with pending items and see how many are left', 'Review findings, sign and send', 'Resume a draft, or download the PDF if sending fails']],

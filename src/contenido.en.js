@@ -253,7 +253,7 @@ const CASOS = [
     tipo: 'propio',
     nombre: 'Recorridas SyH',
     periodo: '2026',
-    estado: ['poc', 'Proof of concept'],
+    estado: ['live', 'In daily use'],
     arte: 'recorridas',
     corto: 'Health and safety inspections at a Biogénesis Bagó plant, from paper to phone to Power BI.',
     titulo: 'From a paper form to a dashboard, at zero cost',
@@ -263,7 +263,7 @@ const CASOS = [
     meta: [
       ['Role', 'Product, design and development'],
       ['Client', 'Biogénesis Bagó, Health and Safety at the Monte Grande plant'],
-      ['Status', 'Proof of concept tested locally, ready to deploy'],
+      ['Status', 'In production. Bagó has used it every day since November 29, 2026'],
       ['Stack', 'Framework-free JavaScript · jsPDF · Vercel · Drive, Sheets and Gmail APIs · Power BI'],
     ],
     cuerpo: [
@@ -273,7 +273,7 @@ const CASOS = [
       ['decision', 'The report is built on the phone', 'The PDF, with a summary, detail by section and a photo appendix, is generated on the inspector’s device. The server does no heavy lifting and, if sending fails, the inspector downloads the PDF and keeps the inspection. Photos are compressed first, to about 200 KB each, to fit the 4.5 MB limit per request.'],
       ['decision', 'Data shaped for the dashboard from day one', 'Each inspection writes one summary row and 28 rows, one per item, to a spreadsheet. That long format is what Power BI needs to cross sector by item, rank what fails and list every finding with its report.', 'The compliance formula is not agreed yet. I proposed that partial compliance counts as half a point and that non-applicable items are left out. Until the client validates it, the app does not color the percentage.'],
       ['decision', 'A retry never duplicates', 'Each inspection has an ID: if the phone retries, no extra row is written and no second email goes out. The draft, photos included, stays on the device and survives a reload.'],
-      ['decision', 'Ready to move to Microsoft 365', 'The client’s prototype already mentioned SharePoint and Power Automate. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced. I estimated about 3 days of development and 2 to 4 weeks overall, depending on IT.', 'The proof of concept runs on Vercel’s free plan, which is for non-commercial use. It is an accepted risk, flagged to the client for the POC; the move solves it for production.'],
+      ['decision', 'Ready to move to Microsoft 365', 'The client’s prototype already mentioned SharePoint and Power Automate. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced. I estimated about 3 days of development and 2 to 4 weeks overall, depending on IT.', 'It currently runs on Vercel’s free plan, which is for non-commercial use. It is an accepted risk, flagged to the client; the move to Microsoft solves it.'],
       ['h', 'What I built'],
       ['lista', [
         'A three-step form: inspection details, evaluation by section with live progress, and review with signatures.',
