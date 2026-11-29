@@ -89,23 +89,27 @@ const es = {
   },
   tecla: {
     resumen: [
-      ['Problema', 'Dos negocios de servicios sin presencia online y una pregunta abierta: ¿hay demanda suficiente para invertir?'],
-      ['Para quién', 'Personas y pymes que necesitan servicio técnico, y docentes bonaerenses que necesitan ayuda con lo digital.'],
-      ['Qué resuelve', 'Una landing con las dos unidades que presenta, mide y junta contactos, sin cobrar nada todavía.'],
-      ['Estado', 'En producción con dominio propio. La unidad de Soporte atiende unos 10 clientes por mes.'],
+      ['Problema', 'Mucha gente nunca usó IA, o la probó y no le encontró la vuelta. Y dos negocios de servicios que necesitaban saber si había demanda antes de invertir.'],
+      ['Para quién', 'Personas, emprendedores y negocios que quieren resolver algo concreto con IA. Y personas y pymes que necesitan servicio técnico, y docentes bonaerenses.'],
+      ['Qué resuelve', 'Cursos de cuatro clases en vivo donde cada alumno resuelve un caso propio, con aula y certificado. Las unidades de servicios presentan, miden y juntan contactos.'],
+      ['Estado', 'En producción con dominio propio. La primera cohorte de cursos arranca el 1 de diciembre de 2026. Soporte atiende unos 10 clientes por mes.'],
     ],
     funciones: [
-      ['Sitio', ['Switch entre Soporte técnico y Para docentes, con color propio por unidad', 'Botón de contacto fijo que abre el formulario', 'Equipo con foto y LinkedIn, y la cinta de empresas donde trabajamos', 'Diseño mobile-first']],
-      ['Crecimiento', ['Cada contacto entra directo a una planilla de Google', 'Analítica con GA4', 'SEO: datos estructurados, sitemap y Open Graph']],
+      ['Alumno', ['Elegir el curso por nivel, con fecha, horario y precio', 'Inscribirse por WhatsApp con el curso y su caso ya escritos', 'Entrar al aula con su cuenta de Google', 'Ver el contenido de cada clase, el link en vivo y la grabación', 'Entregar sus trabajos', 'Descargar el certificado en PDF y sumarlo a LinkedIn']],
+      ['Administración del aula', ['Crear cursos y publicar el contenido de cada clase', 'Habilitar alumnos al confirmar el pago, con bienvenida por WhatsApp', 'Cargar asistencias y ver entregas', 'Emitir el certificado']],
+      ['Soporte y Docentes', ['Switch entre Soporte técnico y Para docentes, con color propio por unidad', 'Cada contacto entra directo a una planilla de Google']],
+      ['Negocio', ['Precio de lanzamiento con fecha límite que vuelve solo al de lista', 'Cupos y cohortes que se actualizan desde un solo archivo', 'Botón de arrepentimiento, como pide la ley de defensa del consumidor', 'SEO por curso: datos estructurados, sitemap y Open Graph']],
     ],
     arquitectura: [
-      ['Sitio', 'Un solo HTML con CSS y JS, sin build'],
-      ['Hosting', 'GitHub Pages con dominio propio y HTTPS'],
-      ['Contactos', 'Google Forms guarda cada lead en Google Sheets'],
-      ['Analítica', 'Google Analytics 4'],
-      ['Costo mensual', 'Cero. No hay servidor que mantener'],
+      ['Sitio', 'HTML, CSS y JS sin build. La home y las páginas de curso comparten un CSS y un JS, y cada curso se arma desde un objeto de datos'],
+      ['Aula', 'Firebase Auth con Google y Firestore, con reglas de seguridad propias'],
+      ['Contenido', 'Fuera del repo público: se sube desde el panel y lo leen solo los alumnos habilitados'],
+      ['Hosting', 'GitHub Pages con dominio propio y DNS en Cloudflare'],
+      ['Calidad', 'Un script mide 8 anchos y 4 altos antes de cada publicación. Si falla, no se publica'],
+      ['Costo', 'Cero en infraestructura: planes gratuitos de GitHub Pages y Firebase'],
     ],
   },
+
   'entrena-con-jime': {
     resumen: [
       ['Problema', 'Una entrenadora con método propio, sin presencia online y armando cada plan a mano.'],
@@ -231,23 +235,27 @@ const en = {
   },
   tecla: {
     resumen: [
-      ['Problem', 'Two service businesses with no online presence and an open question: is there enough demand to invest?'],
-      ['Who it is for', 'People and small businesses that need IT support, and public school teachers who need help with digital tools.'],
-      ['What it solves', 'A landing page for both units that presents, measures and collects leads, without charging anything yet.'],
-      ['Status', 'In production on its own domain. The support unit serves about 10 clients a month.'],
+      ['Problem', 'Many people have never used AI, or tried it and could not make it work for them. And two service businesses needed to know whether there was demand before investing.'],
+      ['Who it is for', 'People, entrepreneurs and businesses who want to solve something specific with AI. And people and small businesses who need IT support, and public school teachers.'],
+      ['What it solves', 'Four-class live courses where each student solves a case of their own, with a classroom and a certificate. The service units present, measure and collect leads.'],
+      ['Status', 'In production on its own domain. The first course cohort starts on December 1, 2026. Support serves about 10 clients a month.'],
     ],
     funciones: [
-      ['Site', ['Switch between IT Support and For Teachers, each with its own color', 'Sticky contact button that opens the form', 'Team with photos and LinkedIn, and a ribbon of companies where we worked', 'Mobile-first design']],
-      ['Growth', ['Every lead goes straight into a Google Sheet', 'Analytics with GA4', 'SEO: structured data, sitemap and Open Graph']],
+      ['Student', ['Pick a course by level, with date, schedule and price', 'Enroll through WhatsApp with the course and their case prefilled', 'Sign in to the classroom with a Google account', 'See each class’s content, the live link and the recording', 'Hand in assignments', 'Download the certificate as a PDF and add it to LinkedIn']],
+      ['Classroom admin', ['Create courses and publish each class’s content', 'Enroll students once payment is confirmed, with a WhatsApp welcome', 'Log attendance and review assignments', 'Issue the certificate']],
+      ['Support and Teachers', ['Switch between IT Support and For Teachers, each with its own color', 'Every lead goes straight to a Google spreadsheet']],
+      ['Business', ['Launch price with a deadline that returns to list price on its own', 'Seats and cohorts updated from a single file', 'A cancellation button, as consumer protection law requires', 'Per-course SEO: structured data, sitemap and Open Graph']],
     ],
     arquitectura: [
-      ['Site', 'A single HTML file with CSS and JS, no build step'],
-      ['Hosting', 'GitHub Pages with its own domain and HTTPS'],
-      ['Leads', 'Google Forms stores each lead in Google Sheets'],
-      ['Analytics', 'Google Analytics 4'],
-      ['Monthly cost', 'Zero. No server to maintain'],
+      ['Site', 'HTML, CSS and JS with no build. The home and course pages share one CSS and one JS file, and each course is built from a data object'],
+      ['Classroom', 'Firebase Auth with Google and Firestore, with its own security rules'],
+      ['Content', 'Outside the public repo: uploaded from the admin panel and readable only by enrolled students'],
+      ['Hosting', 'GitHub Pages with its own domain and DNS on Cloudflare'],
+      ['Quality', 'A script measures 8 widths and 4 heights before every release. If it fails, it does not ship'],
+      ['Cost', 'Zero infrastructure cost: free plans of GitHub Pages and Firebase'],
     ],
   },
+
   'entrena-con-jime': {
     resumen: [
       ['Problem', 'A coach with her own method, no online presence, building every plan by hand.'],
