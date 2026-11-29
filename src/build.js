@@ -10,6 +10,10 @@ const detalle = require('./detalle');
 
 const ROOT = path.join(__dirname, '..');
 // Versión de los estilos: cambia con cada edición, así el navegador nunca mezcla una página nueva con estilos viejos.
+// Medición con Google Analytics 4. Vacío = sin medición. Se completa con el ID de la propiedad del portfolio (G-XXXXXXXXXX).
+const GA_ID = '';
+const GA = GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>` : '';
 const VERSION_CSS = require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, 'estilos.css'))).digest('hex').slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -122,6 +126,7 @@ ${HEAD_TEMA}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${a}estilos.css?v=${VERSION_CSS}">
+${GA}
 </head>
 <body>
 <div class="fx-luz" aria-hidden="true"></div>
@@ -197,9 +202,18 @@ ${body}
   document.querySelectorAll('.ct-f').forEach((f) => f.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const d = new FormData(f);
+    if (window.gtag) gtag('event', 'contacto_formulario');
     const cuerpo = d.get('mensaje') + '\\n\\n' + d.get('nombre') + ' · ' + d.get('mail');
     location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.asunto + ': ' + d.get('nombre')) + '&body=' + encodeURIComponent(cuerpo);
   }));
+  // Medición: mails, LinkedIn, demos, código y sitios en vivo. Las visitas y las fuentes las mide GA4 solo.
+  if (window.gtag) document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.startsWith('mailto:')) gtag('event', 'contacto_mail');
+    else if (/^https?:/.test(h) && !h.includes(location.host)) gtag('event', 'click_salida', { destino: h.split('//')[1].slice(0, 90), pagina: location.pathname });
+  });
   // Una luz muy suave sigue al cursor (solo con mouse y si no se pidió menos movimiento).
   const luz = document.querySelector('.fx-luz');
   if (luz && !quieto && matchMedia('(pointer: fine)').matches) {

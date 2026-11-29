@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilos.css?v=db584577">
+
 </head>
 <body>
 <div class="fx-luz" aria-hidden="true"></div>
@@ -143,9 +144,18 @@
   document.querySelectorAll('.ct-f').forEach((f) => f.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const d = new FormData(f);
+    if (window.gtag) gtag('event', 'contacto_formulario');
     const cuerpo = d.get('mensaje') + '\n\n' + d.get('nombre') + ' · ' + d.get('mail');
     location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.asunto + ': ' + d.get('nombre')) + '&body=' + encodeURIComponent(cuerpo);
   }));
+  // Medición: mails, LinkedIn, demos, código y sitios en vivo. Las visitas y las fuentes las mide GA4 solo.
+  if (window.gtag) document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    if (h.startsWith('mailto:')) gtag('event', 'contacto_mail');
+    else if (/^https?:/.test(h) && !h.includes(location.host)) gtag('event', 'click_salida', { destino: h.split('//')[1].slice(0, 90), pagina: location.pathname });
+  });
   // Una luz muy suave sigue al cursor (solo con mouse y si no se pidió menos movimiento).
   const luz = document.querySelector('.fx-luz');
   if (luz && !quieto && matchMedia('(pointer: fine)').matches) {
