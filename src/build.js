@@ -25,7 +25,7 @@ const UI = {
     notaEmpresa: 'Contado sin pantallas ni datos internos: la interfaz de la portada es una ilustración. Las métricas son las que comparto públicamente en mi perfil.',
     avail: 'Buenos Aires · abierto a nuevas conversaciones', verCasos: 'Ver casos', verConstrui: 'Ver lo que construí', empresas: 'Empresas', impacto: 'Impacto',
     secTrabajo: ['01 · Trabajo', 'Producto en empresas que operan a escala', 'Cuatro casos contados por sus decisiones: qué problema había, qué elegí, qué resigné y qué pasó.'],
-    secProyectos: ['02 · Proyectos', 'Lo que construyo con mis manos', (n) => `${n} productos de punta a punta. Cada uno resuelve un problema real de una persona u organización concreta, y cada uno tiene una decisión que lo define.`],
+    secProyectos: ['02 · Proyectos', 'De la idea a producción', (n) => `${n} productos. Cada uno nació de un problema real de una persona u organización concreta. Y cada uno tiene una decisión que lo define.`],
     numeros: { 5: 'Cinco', 6: 'Seis', 7: 'Siete' },
     comienzos: 'Donde empecé', deslizar: 'Deslizá para ver el diagrama completo',
     marquee: ['Discovery', '0 → 1', 'Marketplaces', 'IA aplicada', 'Growth', 'E-commerce', 'Delivery', 'EdTech'],
@@ -51,7 +51,7 @@ const UI = {
     notaEmpresa: 'Told without internal screens or data: the interface on the cover is an illustration. The metrics are the ones I share publicly on my profile.',
     avail: 'Buenos Aires · open to new conversations', verCasos: 'See cases', verConstrui: 'See what I built', empresas: 'Companies', impacto: 'Impact',
     secTrabajo: ['01 · Work', 'Product at companies operating at scale', 'Four cases told through their decisions: what the problem was, what I chose, what I gave up and what happened.'],
-    secProyectos: ['02 · Projects', 'What I build with my own hands', (n) => `${n} end-to-end products. Each one solves a real problem for a specific person or organization, and each one has a decision that defines it.`],
+    secProyectos: ['02 · Projects', 'From idea to production', (n) => `${n} products. Each one was born from a real problem of a specific person or organization. And each one has a decision that defines it.`],
     numeros: { 5: 'Five', 6: 'Six', 7: 'Seven' },
     comienzos: 'Where I started', deslizar: 'Swipe to see the full diagram',
     marquee: ['Discovery', '0 → 1', 'Marketplaces', 'Applied AI', 'Growth', 'E-commerce', 'Delivery', 'EdTech'],
@@ -270,7 +270,7 @@ ${body}
   // Fondo de color propio para cada proyecto, igual en modo claro y oscuro.
   const TINTES = {
     donar: ['#5aa2f0', '#123a78'],
-    'billetera-hogar': ['#f08a6c', '#3b1810'],
+    'billetera-hogar': ['#f2c94c', '#4a3608'],
     heart: ['#e98a8a', '#4a1a22'],
     tecla: ['#f5c7a2', '#b9572f'],
     'entrena-con-jime': ['#e9b7c7', '#7d3b52'],

@@ -1,6 +1,6 @@
 # Gastón Pérez · Product Builder
 
-Senior Product Manager con ocho años construyendo producto en Mercado Libre, Rappi, Henry y Bigbox. Ahora también construyo con mis manos.
+Senior Product Manager con ocho años construyendo producto en Mercado Libre, Rappi, Henry y Bigbox. Y también llevo productos propios de la idea a producción.
 
 **Sitio:** https://gaston-perez-art.github.io
 

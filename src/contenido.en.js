@@ -4,9 +4,9 @@
 const { SITE } = require('./contenido');
 
 const HOME = {
-  titulo: 'I build product.<br><em>With teams and with my own hands.</em>',
+  titulo: 'I build products people use.<br><em>With teams, and also from zero to production.</em>',
   bajada:
-    'Eight years doing product at Mercado Libre, Rappi, Henry and Bigbox, across e-commerce, marketplaces, delivery and EdTech. Today I also build end to end, from the idea to a product in use, with AI as a daily working tool.',
+    'Eight years doing product. Mercado Libre, Rappi, Henry and Bigbox: e-commerce, marketplaces, delivery and EdTech. And on the side, my own products, taken from idea to production with AI. Today they are used by a Biogénesis Bagó plant, Tecla’s clients and my own family.',
   metricas: [
     { valor: '4.5%', antes: '2.58%', texto: 'End-to-end conversion with personalization, in one month', donde: 'Bigbox' },
     { valor: '3.4%', antes: '1.4%', texto: 'Repurchase with a thank-you loop. The goal was 2%', donde: 'Bigbox' },
@@ -14,10 +14,10 @@ const HOME = {
     { valor: '−35%', texto: 'Grading operating cost with the OpenAI API', donde: 'Henry' },
   ],
   principios: [
-    ['People first.', 'Every project starts with someone specific and their problem: a teacher, a coach, a relative, a group of friends.'],
-    ['Decisions, in writing.', 'Every product has its trade-offs documented: what I chose, why, and what I left out.'],
-    ['The minimum that validates.', 'Zero cost until there is demand. A backend when it is needed, not before.'],
-    ['AI every day.', 'I build with Claude Code, v0 and Cursor. What to build and what to leave out is my call.'],
+    ['The problem first.', 'I do not start with the technology. I start with someone specific and what they struggle with: a safety inspector, a teacher, a coach, a relative.'],
+    ['Decisions, in writing.', 'What I chose, why, and what I left out. Every product has its trade-offs documented.'],
+    ['The minimum that validates.', 'Zero cost until there is demand. The backend arrives when there is something to keep, not before.'],
+    ['AI, every day.', 'I build with Claude Code, v0 and Cursor. But what to build and what to leave out is my call.'],
   ],
 };
 
@@ -456,7 +456,7 @@ const SOBRE = {
     'I learned technology on the side. While working at the factory I gave private Excel and Python lessons, and in 2018 I co-founded Mobius, an app that replicated the way lost loved ones used to talk, using machine learning. It did not scale. But there I built my first team and saw an idea of mine working for the first time.',
     'In 2021 I landed my first formal product role, as a remote Product Owner for a startup in Lima. That same year I finished Coderhouse’s Product Manager course in the top 10% of my cohort and joined the company. Then came Rappi, Henry, Mercado Libre and Bigbox.',
     'And I never stopped studying. I took five Coderhouse courses, Reforge and Product School, and in 2023 I started the MBA at Universidad de Palermo. I finished coursework with a 9.13 GPA (out of 10) and in November 2026 I defend my thesis: the business plan for Tecla, which I also took to market to validate.',
-    'I started on an assembly line and I am finishing an MBA. The factory taught me to look at the whole process and improve what already works. The MBA taught me to think about the business behind every product decision. I use both every day, with teams and with my own hands.',
+    'I started on an assembly line and I am finishing an MBA. The factory taught me to look at the whole process and improve what already works. The MBA taught me to think about the business behind every product decision. I use both every day: when I lead a team and when I take something from zero to production.',
   ],
   trayectoria: [
     ['2026 – today', 'Senior Product Owner', 'Bigbox', 'bigbox'],

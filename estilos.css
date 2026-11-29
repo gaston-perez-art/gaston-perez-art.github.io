@@ -643,3 +643,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-even
   .logo-txt { font-size: 13px; white-space: nowrap; }
 }
 @media (max-width: 680px) { .logos-row img[alt="Bigbox"] { max-height: 16px; } }
+
+/* Mobile y Safari: la captura se centra sin depender del cálculo de flex (Safari la corría a la derecha). */
+.proj-media .phone, .cs-hero .phone { position: relative; }
+.proj-media .phone img, .cs-hero .phone img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* Pantallas táctiles: sin zoom de hover pegado al tocar y sin la transición de portada entre páginas. */
+@media (hover: none) {
+  a:hover .phone, a:hover .proj-media .phone img, a:hover .proj-media .phone svg { transform: none !important; }
+  .proj:hover, .case:hover { transform: none; }
+}
+@media (hover: none), (max-width: 860px) { @view-transition { navigation: none; } }

@@ -14,9 +14,9 @@ const SITE = {
 };
 
 const HOME = {
-  titulo: 'Construyo producto.<br><em>Con equipos y con mis manos.</em>',
+  titulo: 'Construyo productos que se usan.<br><em>En equipo, y también de cero a producción.</em>',
   bajada:
-    'Ocho años haciendo producto en Mercado Libre, Rappi, Henry y Bigbox, en e-commerce, marketplaces, delivery y EdTech. Hoy además construyo de punta a punta, de la idea al producto en uso, con IA como herramienta de trabajo diaria.',
+    'Ocho años haciendo producto. Mercado Libre, Rappi, Henry y Bigbox: e-commerce, marketplaces, delivery y EdTech. Y en paralelo, productos propios que llevo de la idea a producción con IA. Hoy los usan una planta de Biogénesis Bagó, los clientes de Tecla y mi propia familia.',
   metricas: [
     { valor: '4,5%', antes: '2,58%', texto: 'Conversión end-to-end con personalización, en un mes', donde: 'Bigbox' },
     { valor: '3,4%', antes: '1,4%', texto: 'Recompra con un loop de agradecimiento. El objetivo era 2%', donde: 'Bigbox' },
@@ -24,10 +24,10 @@ const HOME = {
     { valor: '−35%', texto: 'Costo operativo de corrección con la API de OpenAI', donde: 'Henry' },
   ],
   principios: [
-    ['Primero la persona.', 'Cada proyecto empieza por alguien concreto y su problema: un docente, una entrenadora, un familiar, un grupo de amigos.'],
-    ['Las decisiones, por escrito.', 'Cada producto tiene sus trade-offs documentados: qué elegí, por qué y qué dejé afuera.'],
-    ['Lo mínimo que valida.', 'Costo cero hasta que haya demanda. Backend cuando hace falta, no antes.'],
-    ['IA en el día a día.', 'Construyo con Claude Code, v0 y Cursor. Qué construir y qué dejar afuera lo decido yo.'],
+    ['Primero, el problema.', 'No arranco por la tecnología. Arranco por alguien concreto y lo que le cuesta: un inspector de seguridad, una docente, una entrenadora, un familiar.'],
+    ['Las decisiones, por escrito.', 'Qué elegí, por qué y qué dejé afuera. Cada producto tiene sus trade-offs documentados.'],
+    ['Lo mínimo que valida.', 'Costo cero hasta que haya demanda. El backend llega cuando hay algo que guardar, no antes.'],
+    ['La IA, todos los días.', 'Construyo con Claude Code, v0 y Cursor. Pero qué construir y qué dejar afuera lo decido yo.'],
   ],
 };
 
@@ -471,7 +471,7 @@ const SOBRE = {
     'La tecnología la fui aprendiendo en paralelo. Mientras trabajaba en la fábrica daba clases particulares de Excel y de Python, y en 2018 cofundé Mobius, una app que replicaba la forma de hablar de seres queridos que ya no están, con aprendizaje automático. No escaló. Pero ahí armé mi primer equipo y vi por primera vez una idea mía funcionando.',
     'En 2021 llegó mi primer rol formal en producto, como Product Owner remoto para una startup de Lima. Ese mismo año terminé el curso de Product Manager de Coderhouse en el 10% superior de la cohorte y entré a trabajar ahí. Después vinieron Rappi, Henry, Mercado Libre y Bigbox.',
     'Y nunca dejé de estudiar. Hice cinco cursos en Coderhouse, Reforge y Product School, y en 2023 empecé el MBA de la Universidad de Palermo. Terminé la cursada con 9,13 de promedio y en noviembre de 2026 defiendo la tesis: el plan de negocios de Tecla, que además salí a validar en el mercado.',
-    'Empecé en una línea de montaje y estoy terminando un MBA. De la fábrica me quedó mirar el proceso entero y mejorar lo que ya funciona. Del MBA, pensar el negocio detrás de cada decisión de producto. Las dos cosas las uso todos los días, con equipos y con mis manos.',
+    'Empecé en una línea de montaje y estoy terminando un MBA. De la fábrica me quedó mirar el proceso entero y mejorar lo que ya funciona. Del MBA, pensar el negocio detrás de cada decisión de producto. Las dos cosas las uso todos los días: cuando lidero un equipo y cuando llevo algo de cero a producción.',
   ],
   trayectoria: [
     ['2026 – hoy', 'Senior Product Owner', 'Bigbox', 'bigbox'],
