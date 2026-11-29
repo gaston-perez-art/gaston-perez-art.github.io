@@ -130,7 +130,6 @@ const CASOS = [
       ['2', 'productos construidos de cero a uno'],
       ['−35%', 'de costo operativo de corrección de proyectos'],
       ['+50%', 'de eficiencia en el procesamiento de facturas'],
-      ['↑', 'CSAT y NPS sostenidos'],
     ],
     cuerpo: [
       ['h', 'Una plataforma all-in-one'],
@@ -159,8 +158,6 @@ const CASOS = [
     ],
     resultados: [
       ['Top 5', 'de proyectos que mejoraron la rentabilidad de la compañía'],
-      ['↑', '%Markdown RappiPrime sobre GMV'],
-      ['↑', 'unit economics por orden'],
     ],
     cuerpo: [
       ['h', 'Rentabilidad desde el long-tail'],
@@ -225,7 +222,7 @@ const CASOS = [
     cliente: true,
     nombre: 'Recorridas SyH',
     periodo: '2026',
-    estado: ['live', 'En uso diario'],
+    estado: ['live', 'En producción'],
     arte: 'recorridas',
     corto: 'Las inspecciones de seguridad e higiene de una planta de Biogénesis Bagó, del papel al celular y a Power BI.',
     titulo: 'Del formulario en papel al dashboard, con costo cero',
@@ -235,7 +232,7 @@ const CASOS = [
     meta: [
       ['Rol', 'Producto, diseño y desarrollo'],
       ['Cliente', 'Biogénesis Bagó, Seguridad e Higiene de la Planta Monte Grande'],
-      ['Estado', 'En producción. Bagó la usa todos los días desde el 29 de noviembre de 2026'],
+      ['Estado', 'En producción desde noviembre de 2026'],
       ['Stack', 'JavaScript sin frameworks · jsPDF · Vercel · APIs de Drive, Sheets y Gmail · Power BI'],
     ],
     cuerpo: [
@@ -247,9 +244,9 @@ const CASOS = [
       ]],
       ['decision', 'Que la persona de negocio no tenga que tocar código', 'Una opción era un script de Google que había que pegar y publicar en la cuenta de quien administra el proyecto. La descarté. La app habla directo con Drive, Sheets y Gmail desde una cuenta propia del proyecto, que se conecta una sola vez. A la persona de negocio solo se le comparten la planilla y la carpeta.'],
       ['decision', 'El informe se arma en el celular', 'El PDF, con resumen, detalle por bloque y anexo de fotos, se genera en el dispositivo del inspector. El servidor no hace trabajo pesado y, si el envío falla, el inspector descarga el PDF y no pierde la recorrida. Las fotos se comprimen antes, a unos 200 KB cada una, para entrar en el límite de 4,5 MB por envío.'],
-      ['decision', 'Los datos, pensados para el dashboard desde el primer día', 'Cada recorrida escribe en una planilla una fila con el resumen y 28 filas, una por ítem. Ese formato largo es el que Power BI necesita para cruzar sector por ítem, rankear lo que no se cumple y listar cada desvío con su informe.', 'La fórmula de cumplimiento todavía no está acordada. Propuse que un cumplimiento parcial valga medio punto y que lo que no aplica quede afuera. Hasta validarla con el cliente, la app no colorea el porcentaje.'],
+      ['decision', 'Los datos, pensados para el dashboard desde el primer día', 'Cada recorrida escribe en una planilla una fila con el resumen y 28 filas, una por ítem. Ese formato largo es el que Power BI necesita para cruzar sector por ítem, rankear lo que no se cumple y listar cada desvío con su informe.'],
       ['decision', 'Un reintento no duplica nada', 'Cada recorrida tiene un identificador: si el celular reintenta el envío, no se crea otra fila ni sale otro mail. El borrador, fotos incluidas, queda guardado en el equipo y sobrevive a una recarga.'],
-      ['decision', 'Lista para mudarse a Microsoft 365', 'Bagó trabaja con Microsoft 365. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login. Estimé unos 3 días de desarrollo y entre 2 y 4 semanas en total, según los tiempos de IT.', 'Hoy corre en el plan gratuito de Vercel, que es para uso no comercial. Es un riesgo aceptado y avisado al cliente; la mudanza a Microsoft lo resuelve.'],
+      ['decision', 'Lista para mudarse a Microsoft 365', 'Bagó trabaja con Microsoft 365. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login.'],
       ['h', 'Qué construí'],
       ['lista', [
         'Formulario en tres pasos: datos de la recorrida, evaluación por bloques con el avance en vivo, y revisión con firmas.',
@@ -387,7 +384,7 @@ const CASOS = [
     tipo: 'propio',
     nombre: 'Tecla',
     periodo: '2026',
-    estado: ['live', 'En vivo · primera cohorte'],
+    estado: ['live', 'En vivo'],
     imagen: { src: 'img/tecla.png', alt: 'Home de Tecla Cursos en el celular' },
     corto: 'Cursos cortos de IA en vivo, con aula propia y certificado. Y servicio técnico y soporte a docentes bonaerenses.',
     titulo: 'De validar demanda a vender cursos de IA',
@@ -396,7 +393,7 @@ const CASOS = [
     links: [['Ver sitio', 'https://www.somostecla.com'], ['Código', 'https://github.com/gaston-perez-art/tecla']],
     meta: [
       ['Rol', 'Cofundador. Producto, diseño, desarrollo y las clases'],
-      ['Estado', 'En producción con dominio propio. La primera cohorte arranca el 1 de diciembre de 2026'],
+      ['Estado', 'En producción con dominio propio'],
       ['Stack', 'HTML · CSS · JS sin build · Firebase Auth y Firestore · GitHub Pages · Cloudflare · GA4'],
       ['Costo de infraestructura', 'Cero'],
     ],
@@ -474,8 +471,8 @@ const SOBRE = {
     'Empecé haciendo zapatillas. En 2015 entré a Penalty como asistente de ingeniería y planificación, y seis años después era Project Manager. Coordiné una operación de más de once personas, implementé lean y Kanban en la línea de montaje y diseñé procesos que todavía se usan.',
     'La tecnología la fui aprendiendo en paralelo. Mientras trabajaba en la fábrica daba clases particulares de Excel y de Python, y en 2018 cofundé Mobius, una app que replicaba la forma de hablar de seres queridos que ya no están, con aprendizaje automático. No escaló. Pero ahí armé mi primer equipo y vi por primera vez una idea mía funcionando.',
     'En 2021 llegó mi primer rol formal en producto, como Product Owner remoto para una startup de Lima. Ese mismo año terminé el curso de Product Manager de Coderhouse en el 10% superior de la cohorte y entré a trabajar ahí. Después vinieron Rappi, Henry, Mercado Libre y Bigbox.',
-    'Y nunca dejé de estudiar. Hice cinco cursos en Coderhouse, Reforge y Product School, y en 2023 empecé el MBA de la Universidad de Palermo. Terminé la cursada con 9,13 de promedio y en noviembre de 2026 defiendo la tesis: el plan de negocios de Tecla, que además salí a validar en el mercado.',
-    'Empecé en una línea de montaje y estoy terminando un MBA. De la fábrica me quedó mirar el proceso entero y mejorar lo que ya funciona. Del MBA, pensar el negocio detrás de cada decisión de producto. Las dos cosas las uso todos los días: cuando lidero un equipo y cuando llevo algo de cero a producción.',
+    'Y nunca dejé de estudiar. Hice cinco cursos en Coderhouse, Reforge y Product School, y en 2023 empecé el MBA de la Universidad de Palermo. Lo terminé en 2026 con 9,13 de promedio. La tesis fue el plan de negocios de Tecla, que además salí a validar en el mercado.',
+    'Empecé en una línea de montaje y hoy tengo un MBA. De la fábrica me quedó mirar el proceso entero y mejorar lo que ya funciona. Del MBA, pensar el negocio detrás de cada decisión de producto. Las dos cosas las uso todos los días: cuando lidero un equipo y cuando llevo algo de cero a producción.',
   ],
   trayectoria: [
     ['2026 – hoy', 'Senior Product Owner', 'Bigbox', 'bigbox'],
@@ -488,7 +485,7 @@ const SOBRE = {
     ['2015 – 2021', 'De asistente de ingeniería a Project Manager', 'Penalty'],
   ],
   formacion: [
-    ['MBA Candidate', 'Universidad de Palermo, 2023 – 2026. Cursada finalizada con promedio 9,13; defensa de tesis en noviembre de 2026'],
+    ['MBA', 'Universidad de Palermo, 2023 – 2026. Promedio 9,13'],
     ['Certificaciones', 'Reforge Product Management · Product School Product Strategy · Pendo AI for Product Management · Coderhouse Product Manager (top 10%), Data Science, SQL y Vibe Coding'],
     ['Docencia', 'Tutor de Product Manager y de Scrum en Coderhouse · Clases particulares de Excel y Python · Product Mentor en ADPList desde 2023'],
     ['Idiomas', 'Español nativo · Inglés B2, en camino a C1'],

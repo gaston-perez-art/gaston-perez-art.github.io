@@ -115,7 +115,6 @@ const CASOS = [
       ['2', 'products built from zero to one'],
       ['−35%', 'project grading operating cost'],
       ['+50%', 'invoice processing efficiency'],
-      ['↑', 'sustained CSAT and NPS'],
     ],
     cuerpo: [
       ['h', 'An all-in-one platform'],
@@ -144,8 +143,6 @@ const CASOS = [
     ],
     resultados: [
       ['Top 5', 'among projects that improved company profitability'],
-      ['↑', 'RappiPrime %Markdown over GMV'],
-      ['↑', 'unit economics per order'],
     ],
     cuerpo: [
       ['h', 'Profitability from the long tail'],
@@ -210,7 +207,7 @@ const CASOS = [
     cliente: true,
     nombre: 'Recorridas SyH',
     periodo: '2026',
-    estado: ['live', 'In daily use'],
+    estado: ['live', 'In production'],
     arte: 'recorridas',
     corto: 'Health and safety inspections at a Biogénesis Bagó plant, from paper to phone to Power BI.',
     titulo: 'From a paper form to a dashboard, at zero cost',
@@ -220,7 +217,7 @@ const CASOS = [
     meta: [
       ['Role', 'Product, design and development'],
       ['Client', 'Biogénesis Bagó, Health and Safety at the Monte Grande plant'],
-      ['Status', 'In production. Bagó has used it every day since November 29, 2026'],
+      ['Status', 'In production since November 2026'],
       ['Stack', 'Framework-free JavaScript · jsPDF · Vercel · Drive, Sheets and Gmail APIs · Power BI'],
     ],
     cuerpo: [
@@ -232,9 +229,9 @@ const CASOS = [
       ]],
       ['decision', 'The business owner never touches code', 'One option was a Google script that had to be pasted and published in the account of whoever runs the project. I dropped it. The app talks directly to Drive, Sheets and Gmail from a dedicated project account, connected once. The business owner only gets the spreadsheet and the folder shared with them.'],
       ['decision', 'The report is built on the phone', 'The PDF, with a summary, detail by section and a photo appendix, is generated on the inspector’s device. The server does no heavy lifting and, if sending fails, the inspector downloads the PDF and keeps the inspection. Photos are compressed first, to about 200 KB each, to fit the 4.5 MB limit per request.'],
-      ['decision', 'Data shaped for the dashboard from day one', 'Each inspection writes one summary row and 28 rows, one per item, to a spreadsheet. That long format is what Power BI needs to cross sector by item, rank what fails and list every finding with its report.', 'The compliance formula is not agreed yet. I proposed that partial compliance counts as half a point and that non-applicable items are left out. Until the client validates it, the app does not color the percentage.'],
+      ['decision', 'Data shaped for the dashboard from day one', 'Each inspection writes one summary row and 28 rows, one per item, to a spreadsheet. That long format is what Power BI needs to cross sector by item, rank what fails and list every finding with its report.'],
       ['decision', 'A retry never duplicates', 'Each inspection has an ID: if the phone retries, no extra row is written and no second email goes out. The draft, photos included, stays on the device and survives a reload.'],
-      ['decision', 'Ready to move to Microsoft 365', 'Bagó works on Microsoft 365. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced. I estimated about 3 days of development and 2 to 4 weeks overall, depending on IT.', 'It currently runs on Vercel’s free plan, which is for non-commercial use. It is an accepted risk, flagged to the client; the move to Microsoft solves it.'],
+      ['decision', 'Ready to move to Microsoft 365', 'Bagó works on Microsoft 365. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced.'],
       ['h', 'What I built'],
       ['lista', [
         'A three-step form: inspection details, evaluation by section with live progress, and review with signatures.',
@@ -372,7 +369,7 @@ const CASOS = [
     tipo: 'propio',
     nombre: 'Tecla',
     periodo: '2026',
-    estado: ['live', 'Live · first cohort'],
+    estado: ['live', 'Live'],
     imagen: { src: 'img/tecla.png', alt: 'Tecla Cursos home page on a phone' },
     corto: 'Short live AI courses, with their own classroom and certificate. Plus IT support and help for public school teachers.',
     titulo: 'From validating demand to selling AI courses',
@@ -381,7 +378,7 @@ const CASOS = [
     links: [['See site', 'https://www.somostecla.com'], ['Code', 'https://github.com/gaston-perez-art/tecla']],
     meta: [
       ['Role', 'Co-founder. Product, design, development and teaching'],
-      ['Status', 'In production on its own domain. The first cohort starts on December 1, 2026'],
+      ['Status', 'In production on its own domain'],
       ['Stack', 'HTML · CSS · JS, no build · Firebase Auth and Firestore · GitHub Pages · Cloudflare · GA4'],
       ['Infrastructure cost', 'Zero'],
     ],
@@ -459,8 +456,8 @@ const SOBRE = {
     'I started out making sneakers. In 2015 I joined Penalty as an engineering and planning assistant, and six years later I was a Project Manager. I coordinated an operation of more than eleven people, implemented lean and Kanban on the assembly line and designed processes that are still in use.',
     'I learned technology on the side. While working at the factory I gave private Excel and Python lessons, and in 2018 I co-founded Mobius, an app that replicated the way lost loved ones used to talk, using machine learning. It did not scale. But there I built my first team and saw an idea of mine working for the first time.',
     'In 2021 I landed my first formal product role, as a remote Product Owner for a startup in Lima. That same year I finished Coderhouse’s Product Manager course in the top 10% of my cohort and joined the company. Then came Rappi, Henry, Mercado Libre and Bigbox.',
-    'And I never stopped studying. I took five Coderhouse courses, Reforge and Product School, and in 2023 I started the MBA at Universidad de Palermo. I finished coursework with a 9.13 GPA (out of 10) and in November 2026 I defend my thesis: the business plan for Tecla, which I also took to market to validate.',
-    'I started on an assembly line and I am finishing an MBA. The factory taught me to look at the whole process and improve what already works. The MBA taught me to think about the business behind every product decision. I use both every day: when I lead a team and when I take something from zero to production.',
+    'And I never stopped studying. I took five Coderhouse courses, Reforge and Product School, and in 2023 I started the MBA at Universidad de Palermo. I finished it in 2026 with a 9.13 GPA (out of 10). My thesis was the business plan for Tecla, which I also took to market to validate.',
+    'I started on an assembly line and today I hold an MBA. The factory taught me to look at the whole process and improve what already works. The MBA taught me to think about the business behind every product decision. I use both every day: when I lead a team and when I take something from zero to production.',
   ],
   trayectoria: [
     ['2026 – today', 'Senior Product Owner', 'Bigbox', 'bigbox'],
@@ -473,7 +470,7 @@ const SOBRE = {
     ['2015 – 2021', 'From engineering assistant to Project Manager', 'Penalty'],
   ],
   formacion: [
-    ['MBA Candidate', 'Universidad de Palermo, 2023 – 2026. Coursework completed with a 9.13 GPA (out of 10); thesis defense in November 2026'],
+    ['MBA', 'Universidad de Palermo, 2023 – 2026. 9.13 GPA (out of 10)'],
     ['Certifications', 'Reforge Product Management · Product School Product Strategy · Pendo AI for Product Management · Coderhouse Product Manager (top 10%), Data Science, SQL and Vibe Coding'],
     ['Teaching', 'Product Manager and Scrum tutor at Coderhouse · Private Excel and Python lessons · Product Mentor on ADPList since 2023'],
     ['Languages', 'Spanish, native · English B2, working toward C1'],
