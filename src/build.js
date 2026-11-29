@@ -275,6 +275,7 @@ ${body}
     tecla: ['#f5c7a2', '#b9572f'],
     'entrena-con-jime': ['#e9b7c7', '#7d3b52'],
     fulbito: ['#6a5bd6', '#16122b'],
+    'recorridas-syh': ['#7fd1b9', '#0f3b33'],
   };
   const tinte = (slug) => (TINTES[slug] ? `--t1:${TINTES[slug][0]};--t2:${TINTES[slug][1]}` : '');
 

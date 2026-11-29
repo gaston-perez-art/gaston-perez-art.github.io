@@ -25,6 +25,27 @@ const es = {
       ['Demo', 'Build web con una base falsa en el navegador, publicada en GitHub Pages'],
     ],
   },
+  'recorridas-syh': {
+    resumen: [
+      ['Problema', 'Las recorridas de seguridad e higiene se completan a mano, y el cliente ahora quiere medir el cumplimiento: qué no se cumple, en qué sector y con qué frecuencia.'],
+      ['Para quién', 'Los inspectores de SyH que recorren la planta, y quienes reciben el informe y siguen los desvíos.'],
+      ['Qué resuelve', 'La recorrida se carga en el celular, el informe en PDF con fotos sale por mail y cada respuesta queda en una planilla que lee Power BI.'],
+      ['Estado', 'Prueba de concepto probada de punta a punta en local, en celular y con Google simulado. Falta conectarla a la cuenta de Google del proyecto y publicarla.'],
+    ],
+    funciones: [
+      ['Inspector', ['Cargar fecha, sector, local, inspector y responsable', 'Evaluar cada ítem: cumple, cumple parcial, no cumple o no aplica', 'Sumar una observación y hasta 3 fotos por ítem', 'Pasar de bloque con pendientes y ver cuántos faltan', 'Revisar los desvíos, firmar y enviar', 'Retomar un borrador, o descargar el PDF si el envío falla']],
+      ['Quien recibe', ['Mail con el PDF: resumen, detalle por bloque y anexo de fotos', 'Link al PDF guardado en Drive', 'Planilla con una fila por recorrida y una por ítem']],
+      ['Dashboard propuesto', ['Cumplimiento general y tendencia mensual', 'Matriz sector por ítem como mapa de calor', 'Ranking de ítems con más desvíos', 'Tabla de desvíos con observación y link al informe']],
+    ],
+    arquitectura: [
+      ['App', 'Un HTML con JavaScript sin frameworks. Fotos comprimidas con canvas y PDF con jsPDF, en el dispositivo'],
+      ['Borrador', 'localStorage e IndexedDB: lo cargado y las fotos sobreviven a una recarga'],
+      ['Servidor', 'Funciones en Vercel: login con cookie de sesión y un endpoint que valida y envía'],
+      ['Google', 'Drive, Sheets y Gmail por sus APIs, sin librerías ni Apps Script. Permisos drive.file y gmail.send'],
+      ['Métricas', 'Google Sheets en formato largo, leído por Power BI con su conector oficial'],
+      ['Pruebas', 'Servidor local que simula Google y deja el PDF, las filas y el mail en una carpeta para revisarlos'],
+    ],
+  },
   'billetera-hogar': {
     resumen: [
       ['Problema', 'La planilla de gastos de la casa era lenta desde el celular, tenía errores de carga y los pagos fijos se cargaban dos veces.'],
@@ -144,6 +165,27 @@ const en = {
       ['Payments', 'Direct transfer with receipt. Mercado Pago integrated and switched off behind a flag until split payments and legal sign-off exist'],
       ['No own server', 'Closures and auto-confirmations run on the client: zero infrastructure to maintain'],
       ['Demo', 'Web build with a fake database in the browser, published on GitHub Pages'],
+    ],
+  },
+  'recorridas-syh': {
+    resumen: [
+      ['Problem', 'Health and safety inspections are filled in by hand, and the client now wants to measure compliance: what fails, in which sector and how often.'],
+      ['Who it is for', 'The H&S inspectors who walk the plant, and the people who get the report and follow up on findings.'],
+      ['What it solves', 'The inspection is entered on a phone, a PDF report with photos goes out by email and every answer lands in a spreadsheet Power BI reads.'],
+      ['Status', 'Proof of concept tested end to end locally, on phones and with Google simulated. It still has to be connected to the project’s Google account and published.'],
+    ],
+    funciones: [
+      ['Inspector', ['Enter date, sector, area, inspector and person in charge', 'Rate each item: complies, partly complies, fails or not applicable', 'Add a note and up to 3 photos per item', 'Move on with pending items and see how many are left', 'Review findings, sign and send', 'Resume a draft, or download the PDF if sending fails']],
+      ['Recipients', ['Email with the PDF: summary, detail by section and photo appendix', 'Link to the PDF stored in Drive', 'Spreadsheet with one row per inspection and one per item']],
+      ['Proposed dashboard', ['Overall compliance and monthly trend', 'Sector by item matrix as a heat map', 'Ranking of items with the most findings', 'Findings table with note and link to the report']],
+    ],
+    arquitectura: [
+      ['App', 'One HTML file with framework-free JavaScript. Photos compressed with canvas and PDF built with jsPDF, on the device'],
+      ['Draft', 'localStorage and IndexedDB: entries and photos survive a reload'],
+      ['Server', 'Vercel functions: session-cookie login and one endpoint that validates and sends'],
+      ['Google', 'Drive, Sheets and Gmail through their APIs, no libraries and no Apps Script. drive.file and gmail.send scopes'],
+      ['Metrics', 'Google Sheets in long format, read by Power BI through its official connector'],
+      ['Testing', 'A local server that simulates Google and drops the PDF, the rows and the email in a folder for review'],
     ],
   },
   'billetera-hogar': {

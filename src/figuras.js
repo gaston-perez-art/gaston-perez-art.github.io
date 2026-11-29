@@ -91,5 +91,15 @@ module.exports = (en = false) => {
     ${Array.from({ length: 12 }, (_, i) => `<rect x="${32 + i * 27.5}" y="190" width="22" height="5" rx="2" class="${i < 7 ? 's-fb-on' : 's-fb-off'}"/>`).join('')}
     ${Array.from({ length: 8 }, (_, i) => `<g transform="translate(32,${240 + i * 62})"><rect width="326" height="50" rx="10" class="s-fb-row${i === 0 ? ' s-fb-top' : ''}"/><text x="18" y="31" class="s-fb-n">${i + 1}</text><rect x="48" y="20" width="${140 - (i % 3) * 22}" height="10" rx="5" class="s-fb-name"/><text x="306" y="31" text-anchor="end" class="s-fb-n">${21 - i * 2}</text></g>`).join('')}
   </svg>`,
+  'arte-recorridas': `<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMin slice" role="img" aria-label="${L('Ilustración: evaluación de una recorrida de seguridad e higiene, con ítems marcados como cumple, parcial o no cumple', 'Illustration: a health and safety inspection being rated, with items marked as complies, partial or fails')}">
+    <rect width="390" height="844" class="s-rc-bg"/>
+    <text x="32" y="92" class="s-rc-k">${L('BLOQUE 1 DE 6', 'SECTION 1 OF 6')}</text>
+    <text x="32" y="132" class="s-rc-h">${L('Orden y limpieza', 'Housekeeping')}</text>
+    ${Array.from({ length: 6 }, (_, i) => `<rect x="${32 + i * 55}" y="160" width="48" height="5" rx="2" class="${i < 1 ? 's-rc-on' : 's-rc-off'}"/>`).join('')}
+    ${[['C', 0], ['C', 0], ['NC', 1], ['CP', 0]].map(([r, foto], i) => `<g transform="translate(32,${200 + i * 132})"><rect width="326" height="116" rx="14" class="s-rc-card"/><text x="18" y="32" class="s-rc-n">${i + 1}</text><rect x="44" y="22" width="${220 - i * 24}" height="11" rx="5" class="s-rc-line"/>${['C', 'CP', 'NC', 'N.A.'].map((o, k) => `<rect x="${18 + k * 76}" y="58" width="68" height="38" rx="10" class="${o === r ? `s-rc-sel s-rc-${o}` : 's-rc-opt'}"/><text x="${52 + k * 76}" y="83" text-anchor="middle" class="${o === r ? 's-rc-tsel' : 's-rc-t'}">${o}</text>`).join('')}${foto ? '<rect x="262" y="14" width="46" height="30" rx="6" class="s-rc-foto"/>' : ''}</g>`).join('')}
+    <rect x="32" y="752" width="326" height="56" rx="14" class="s-rc-btn"/>
+    <text x="195" y="787" text-anchor="middle" class="s-rc-tbtn">${L('Siguiente bloque', 'Next section')}</text>
+  </svg>`,
+
 };
 };

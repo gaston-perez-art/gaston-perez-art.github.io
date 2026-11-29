@@ -258,6 +258,23 @@ a:hover .phone { transform: translateY(-2px); }
 .s-fb-top { fill: #2e2752; stroke: #f2b736; stroke-width: 1.2; }
 .s-fb-n { fill: #fff; font: 700 15px var(--sans); }
 .s-fb-name { fill: #4a4370; }
+.s-rc-bg { fill: #f4f7f6; }
+.s-rc-k { fill: #4f7a70; font: 700 13px var(--sans); letter-spacing: .14em; }
+.s-rc-h { fill: #12332d; font: 700 30px var(--sans); }
+.s-rc-on { fill: #1f8a70; }
+.s-rc-off { fill: #d5e2de; }
+.s-rc-card { fill: #fff; stroke: #e1e9e6; }
+.s-rc-n { fill: #12332d; font: 700 15px var(--sans); }
+.s-rc-line { fill: #dfe7e4; }
+.s-rc-opt { fill: #f4f7f6; stroke: #dfe7e4; }
+.s-rc-t { fill: #6b8580; font: 600 14px var(--sans); }
+.s-rc-C { fill: #1f8a70; }
+.s-rc-CP { fill: #d99a1e; }
+.s-rc-NC { fill: #d0493a; }
+.s-rc-tsel { fill: #fff; font: 700 14px var(--sans); }
+.s-rc-foto { fill: #b9ccc6; }
+.s-rc-btn { fill: #12332d; }
+.s-rc-tbtn { fill: #fff; font: 600 16px var(--sans); }
 
 /* ---------------------------------------------------------------- reveal */
 .rev { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
