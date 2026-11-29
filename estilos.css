@@ -644,12 +644,33 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-even
 }
 @media (max-width: 680px) { .logos-row img[alt="Bigbox"] { max-height: 16px; } }
 
-/* Mobile y Safari: la captura se centra sin depender del cálculo de flex (Safari la corría a la derecha). */
-.proj-media .phone, .cs-hero .phone { position: relative; }
-.proj-media .phone img, .cs-hero .phone img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
 /* Pantallas táctiles: sin zoom de hover pegado al tocar y sin la transición de portada entre páginas. */
 @media (hover: none) {
-  a:hover .phone, a:hover .proj-media .phone img, a:hover .proj-media .phone svg { transform: none !important; }
   .proj:hover, .case:hover { transform: none; }
 }
 @media (hover: none), (max-width: 860px) { @view-transition { navigation: none; } }
+
+/* ---------------------------------------------------------------- dispositivo 3D
+   Un teléfono con marco, canto y botones. La pantalla muestra la captura entera (proporción 390 × 844).
+   El tamaño sale de --dh (alto del equipo) en píxeles fijos: no depende del cálculo de flex, que en WebKit corría la imagen. */
+.proj-media { --dh: 304px; }
+@media (min-width: 681px) { .proj-media { --dh: 344px; } .proj-wide .proj-media { --dh: 420px; } }
+.cs-hero .cs-shot { --dh: min(600px, 74vh); display: flex; justify-content: center; }
+@media (max-width: 680px) { .cs-hero .cs-shot { --dh: 480px; } }
+.dev { flex: none; position: relative; height: var(--dh); width: calc(var(--dh) * .482); margin: 0 auto; perspective: 1600px; }
+.cs-hero .dev { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cs-hero .dev.agarrado { cursor: grabbing; }
+.dev-cuerpo { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-12deg) rotateX(4deg); }
+.dev-capa, .dev-frente { position: absolute; inset: 0; border-radius: calc(var(--dh) * .075); }
+.dev-capa { background: linear-gradient(90deg, #3b3c42, #1d1e22 30%, #2a2b30 70%, #43444b); transform: translateZ(var(--z)); }
+.dev-capa:nth-child(8) { box-shadow: 0 46px 70px -34px rgba(0,0,0,.65); }
+.dev-frente { background: #0b0b0d; padding: calc(var(--dh) * .018); transform: translateZ(1px); box-shadow: inset 0 0 0 1.5px #55565d, inset 0 0 0 3px #121215; }
+.dev-pantalla { position: relative; width: 100%; height: 100%; border-radius: calc(var(--dh) * .058); overflow: hidden; background: #000; }
+.dev-pantalla img, .dev-pantalla svg { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.dev-brillo { position: absolute; inset: calc(var(--dh) * .018); border-radius: calc(var(--dh) * .058); pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.13) 50%, rgba(255,255,255,0) 62%); background-size: 260% 100%; background-position: var(--gx, 50%) 0; }
+.dev-boton { position: absolute; width: 3px; border-radius: 2px; background: #3d3e44; transform: translateZ(-4px); }
+.dev-b1 { left: -2px; top: 17%; height: 4%; }
+.dev-b2 { left: -2px; top: 24%; height: 8%; }
+.dev-b3 { left: -2px; top: 34%; height: 8%; }
+.dev-b4 { right: -2px; top: 26%; height: 12%; }
+.dev-ayuda { text-align: center; font-size: 13px; color: var(--muted); margin: 18px 0 0; }

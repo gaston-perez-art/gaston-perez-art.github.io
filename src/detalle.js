@@ -27,7 +27,7 @@ const es = {
   },
   'recorridas-syh': {
     resumen: [
-      ['Problema', 'Las recorridas de seguridad e higiene se completan a mano, y el cliente ahora quiere medir el cumplimiento: qué no se cumple, en qué sector y con qué frecuencia.'],
+      ['Problema', 'Planillas en papel cargadas a mano, informes sin trazabilidad y cero métricas sobre el cumplimiento.'],
       ['Para quién', 'Los inspectores de SyH que recorren la planta, y quienes reciben el informe y siguen los desvíos.'],
       ['Qué resuelve', 'La recorrida se carga en el celular, el informe en PDF con fotos sale por mail y cada respuesta queda en una planilla que lee Power BI.'],
       ['Estado', 'En producción: Bagó la usa todos los días desde el 29 de noviembre de 2026.'],
@@ -173,7 +173,7 @@ const en = {
   },
   'recorridas-syh': {
     resumen: [
-      ['Problem', 'Health and safety inspections are filled in by hand, and the client now wants to measure compliance: what fails, in which sector and how often.'],
+      ['Problem', 'Paper forms filled in by hand, reports with no traceability and zero compliance metrics.'],
       ['Who it is for', 'The H&S inspectors who walk the plant, and the people who get the report and follow up on findings.'],
       ['What it solves', 'The inspection is entered on a phone, a PDF report with photos goes out by email and every answer lands in a spreadsheet Power BI reads.'],
       ['Status', 'In production: Bagó has used it every day since November 29, 2026.'],

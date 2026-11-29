@@ -20,7 +20,7 @@ const UI = {
     skip: 'Ir al contenido', inicio: 'Inicio', nav: ['Trabajo', 'Proyectos', 'Sobre mí'], contacto: 'Contacto', principal: 'Principal',
     tema: 'Cambiar entre modo claro y oscuro',
     footBig: '¿Construimos algo?', footNota: 'Este sitio también lo construí yo: HTML y CSS generados desde un archivo de contenido.', codigo: 'Código',
-    leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', paraCliente: 'Para un cliente', tradeoff: 'A cambio',
+    leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', paraCliente: 'Para un cliente', girar: 'Arrastrá para girarlo', tradeoff: 'A cambio',
     herramientas: 'Herramientas', siguiente: 'Siguiente', trabajo: 'Trabajo', proyectos: 'Proyectos',
     notaEmpresa: 'Contado sin pantallas ni datos internos: la interfaz de la portada es una ilustración. Las métricas son las que comparto públicamente en mi perfil.',
     avail: 'Buenos Aires · abierto a nuevas conversaciones', verCasos: 'Ver casos', verConstrui: 'Ver lo que construí', empresas: 'Empresas', impacto: 'Impacto',
@@ -46,7 +46,7 @@ const UI = {
     skip: 'Skip to content', inicio: 'Home', nav: ['Work', 'Projects', 'About'], contacto: 'Contact', principal: 'Main',
     tema: 'Switch between light and dark mode',
     footBig: 'Shall we build something?', footNota: 'I built this site too: HTML and CSS generated from a content file.', codigo: 'Code',
-    leerCaso: 'Read the case', verProyecto: 'See the project', paraCliente: 'For a client', tradeoff: 'The cost',
+    leerCaso: 'Read the case', verProyecto: 'See the project', paraCliente: 'For a client', girar: 'Drag to rotate it', tradeoff: 'The cost',
     herramientas: 'Tools', siguiente: 'Next', trabajo: 'Work', proyectos: 'Projects',
     notaEmpresa: 'Told without internal screens or data: the interface on the cover is an illustration. The metrics are the ones I share publicly on my profile.',
     avail: 'Buenos Aires · open to new conversations', verCasos: 'See cases', verConstrui: 'See what I built', empresas: 'Companies', impacto: 'Impact',
@@ -221,6 +221,60 @@ ${body}
     addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(mover); } }, { passive: true });
     mover();
   }
+  // Dispositivos en 3D: flotan solos, siguen al cursor, giran con el scroll en el celular y se arrastran en la página del proyecto.
+  const devs = [...document.querySelectorAll('.dev')];
+  if (devs.length) {
+    const tactil = matchMedia('(hover: none)').matches;
+    const vivos = new Set();
+    const est = devs.map((el, i) => ({ el, cuerpo: el.querySelector('.dev-cuerpo'), fase: i * 1.7, ry: -12, rx: 4, mano: null, arrastre: null }));
+    const pintar = (s) => {
+      s.cuerpo.style.transform = 'rotateY(' + s.ry.toFixed(2) + 'deg) rotateX(' + s.rx.toFixed(2) + 'deg)';
+      s.el.style.setProperty('--gx', (50 - s.ry * 2.2).toFixed(1) + '%');
+    };
+    if (quieto) { est.forEach(pintar); } else {
+      let corriendo = false;
+      const paso = (t) => {
+        const h = innerHeight;
+        vivos.forEach((s) => {
+          let ty = Math.sin(t / 1500 + s.fase) * 14, tx = 4 + Math.sin(t / 2300 + s.fase) * 2;
+          if (s.arrastre !== null) { ty = s.arrastre; tx = 2; }
+          else if (s.mano) { ty = s.mano[0]; tx = s.mano[1]; }
+          else if (tactil) {
+            const r = s.el.getBoundingClientRect();
+            ty = Math.max(-26, Math.min(26, ((r.top + r.height / 2) / h - 0.5) * -60)) + Math.sin(t / 1500 + s.fase) * 4;
+          }
+          s.ry += (ty - s.ry) * 0.08; s.rx += (tx - s.rx) * 0.08;
+          pintar(s);
+        });
+        if (vivos.size) requestAnimationFrame(paso); else corriendo = false;
+      };
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        const s = est.find((x) => x.el === e.target);
+        if (e.isIntersecting) vivos.add(s); else vivos.delete(s);
+        if (vivos.size && !corriendo) { corriendo = true; requestAnimationFrame(paso); }
+      }));
+      est.forEach((s) => {
+        io.observe(s.el);
+        // El cursor sobre la tarjeta (o sobre la portada del proyecto) inclina el dispositivo hacia él.
+        const zona = s.el.closest('.proj, .cs-hero') || s.el;
+        zona.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse' || s.arrastre !== null) return;
+          const r = zona.getBoundingClientRect();
+          s.mano = [((e.clientX - r.left) / r.width - 0.5) * 50, ((e.clientY - r.top) / r.height - 0.5) * -24];
+        });
+        zona.addEventListener('pointerleave', () => { s.mano = null; });
+        // En la página del proyecto se puede girar arrastrando, con el dedo o con el mouse.
+        if (s.el.closest('.cs-hero')) {
+          let x0 = 0, ry0 = 0;
+          s.el.addEventListener('pointerdown', (e) => { x0 = e.clientX; ry0 = s.ry; s.arrastre = s.ry; s.el.setPointerCapture(e.pointerId); s.el.classList.add('agarrado'); });
+          s.el.addEventListener('pointermove', (e) => { if (s.arrastre !== null) s.arrastre = Math.max(-50, Math.min(50, ry0 + (e.clientX - x0) * 0.45)); });
+          const soltar = () => { s.arrastre = null; s.el.classList.remove('agarrado'); };
+          s.el.addEventListener('pointerup', soltar);
+          s.el.addEventListener('pointercancel', soltar);
+        }
+      });
+    }
+  }
   } catch (e) { mostrarTodo(); }
   window.__ok = true;
 </script>
@@ -230,8 +284,9 @@ ${body}
   }
 
   function arte(c, r) {
-    if (c.imagen) return `<div class="phone"><img src="${r}${c.imagen.src}" alt="${esc(c.imagen.alt)}" loading="lazy" width="390" height="844"></div>`;
-    return `<div class="phone phone-art">${FIG[`arte-${c.arte}`]}</div>`;
+    const pantalla = c.imagen ? `<img src="${r}${c.imagen.src}" alt="${esc(c.imagen.alt)}" loading="lazy" width="390" height="844">` : FIG[`arte-${c.arte}`];
+    const capas = Array.from({ length: 8 }, (_, i) => `<span class="dev-capa" style="--z:${-(i + 1)}px"></span>`).join('');
+    return `<div class="dev"><div class="dev-cuerpo">${capas}<div class="dev-frente"><div class="dev-pantalla">${pantalla}</div></div><span class="dev-brillo"></span><span class="dev-boton dev-b1"></span><span class="dev-boton dev-b2"></span><span class="dev-boton dev-b3"></span><span class="dev-boton dev-b4"></span></div></div>`;
   }
 
   const assets = (depth) => '../'.repeat(depth);
@@ -322,7 +377,7 @@ ${body}
     ${c.links && c.links.length ? `<p class="cta-row">${c.links.map(([x, h], k) => `<a class="btn${k ? ' btn-ghost' : ''}" href="${h}">${esc(x)} ↗</a>`).join('')}</p>` : ''}
     ${c.nota ? `<p class="note">${esc(c.nota)}</p>` : ''}
   </header>
-  ${c.menor ? '' : c.tipo === 'propio' ? `<div class="cs-hero w-wide tinte" style="${tinte(c.slug)}"><div class="cs-shot" style="view-transition-name:shot-${c.slug}">${arte(c, assets(base + 1))}</div></div>` : `<div class="w-wide cs-cover">${portada(c, assets(base + 1), true)}</div>`}
+  ${c.menor ? '' : c.tipo === 'propio' ? `<div class="cs-hero w-wide tinte" style="${tinte(c.slug)}"><div class="cs-shot" style="view-transition-name:shot-${c.slug}">${arte(c, assets(base + 1))}</div><p class="dev-ayuda">${t.girar}</p></div>` : `<div class="w-wide cs-cover">${portada(c, assets(base + 1), true)}</div>`}
   <div class="w">
     ${(() => {
       const d = detalle[lang][c.slug];

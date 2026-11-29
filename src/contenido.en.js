@@ -215,7 +215,7 @@ const CASOS = [
     corto: 'Health and safety inspections at a Biogénesis Bagó plant, from paper to phone to Power BI.',
     titulo: 'From a paper form to a dashboard, at zero cost',
     bajada:
-      'The Health and Safety department at the Biogénesis Bagó plant in Monte Grande runs inspection walks with a 28-item form filled in by hand. They asked to move it to the phone, get a PDF report with photos and measure compliance in Power BI. With one condition: no budget for paid services.',
+      'Health and Safety at the Biogénesis Bagó plant in Monte Grande inspected with paper forms. 28 items filled in by hand, reports with no traceability and zero metrics. I moved it to the phone: the report goes out as a PDF with photos and every answer reaches Power BI. With no budget for paid services.',
     nota: 'The code is private because it is an internal tool for the client. The illustration shows no real data.',
     meta: [
       ['Role', 'Product, design and development'],
@@ -224,13 +224,17 @@ const CASOS = [
       ['Stack', 'Framework-free JavaScript · jsPDF · Vercel · Drive, Sheets and Gmail APIs · Power BI'],
     ],
     cuerpo: [
-      ['h', 'The starting point'],
-      ['p', 'The client came with a prototype of their own. It showed the form, but it left the photos out of the PDF and did not send or store anything. I used it as a reference for content and flow, and built the app from there.'],
+      ['h', 'The problem'],
+      ['lista', [
+        'Manual entry: every inspection was a 28-item paper form.',
+        'No traceability: there was no way to know which report was done, when, or what it found.',
+        'Zero metrics: nobody could say what fails or in which sector.',
+      ]],
       ['decision', 'The business owner never touches code', 'One option was a Google script that had to be pasted and published in the account of whoever runs the project. I dropped it. The app talks directly to Drive, Sheets and Gmail from a dedicated project account, connected once. The business owner only gets the spreadsheet and the folder shared with them.'],
       ['decision', 'The report is built on the phone', 'The PDF, with a summary, detail by section and a photo appendix, is generated on the inspector’s device. The server does no heavy lifting and, if sending fails, the inspector downloads the PDF and keeps the inspection. Photos are compressed first, to about 200 KB each, to fit the 4.5 MB limit per request.'],
       ['decision', 'Data shaped for the dashboard from day one', 'Each inspection writes one summary row and 28 rows, one per item, to a spreadsheet. That long format is what Power BI needs to cross sector by item, rank what fails and list every finding with its report.', 'The compliance formula is not agreed yet. I proposed that partial compliance counts as half a point and that non-applicable items are left out. Until the client validates it, the app does not color the percentage.'],
       ['decision', 'A retry never duplicates', 'Each inspection has an ID: if the phone retries, no extra row is written and no second email goes out. The draft, photos included, stays on the device and survives a reload.'],
-      ['decision', 'Ready to move to Microsoft 365', 'The client’s prototype already mentioned SharePoint and Power Automate. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced. I estimated about 3 days of development and 2 to 4 weeks overall, depending on IT.', 'It currently runs on Vercel’s free plan, which is for non-commercial use. It is an accepted risk, flagged to the client; the move to Microsoft solves it.'],
+      ['decision', 'Ready to move to Microsoft 365', 'Bagó works on Microsoft 365. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced. I estimated about 3 days of development and 2 to 4 weeks overall, depending on IT.', 'It currently runs on Vercel’s free plan, which is for non-commercial use. It is an accepted risk, flagged to the client; the move to Microsoft solves it.'],
       ['h', 'What I built'],
       ['lista', [
         'A three-step form: inspection details, evaluation by section with live progress, and review with signatures.',
