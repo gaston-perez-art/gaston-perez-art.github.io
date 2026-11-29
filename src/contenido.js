@@ -14,7 +14,7 @@ const SITE = {
 };
 
 const HOME = {
-  titulo: 'Construyo productos que se usan.<br><em>En equipo, y también de cero a producción.</em>',
+  titulo: 'Hago productos que resuelven problemas reales.<br><em>De la idea a producción.</em>',
   bajada:
     'Ocho años haciendo producto. Mercado Libre, Rappi, Henry y Bigbox: e-commerce, marketplaces, delivery y EdTech. Y en paralelo, productos propios que llevo de la idea a producción con IA. Hoy los usan una planta de Biogénesis Bagó, los clientes de Tecla y mi propia familia.',
   metricas: [
@@ -230,7 +230,7 @@ const CASOS = [
     corto: 'Las inspecciones de seguridad e higiene de una planta de Biogénesis Bagó, del papel al celular y a Power BI.',
     titulo: 'Del formulario en papel al dashboard, con costo cero',
     bajada:
-      'El Departamento de Seguridad e Higiene de la planta de Biogénesis Bagó en Monte Grande hace recorridas de inspección con un formulario de 28 ítems que se completa a mano. Pidieron llevarlo al celular, recibir un informe en PDF con fotos y medir el cumplimiento en Power BI. Con una condición: sin presupuesto para servicios pagos.',
+      'Seguridad e Higiene de la planta de Biogénesis Bagó en Monte Grande inspeccionaba con planillas en papel. 28 ítems cargados a mano, informes sin trazabilidad y cero métricas. Lo llevé al celular: el informe sale en PDF con fotos y cada respuesta llega a Power BI. Sin presupuesto para servicios pagos.',
     nota: 'El código es privado porque es una herramienta interna del cliente. La ilustración no muestra datos reales.',
     meta: [
       ['Rol', 'Producto, diseño y desarrollo'],
@@ -239,13 +239,17 @@ const CASOS = [
       ['Stack', 'JavaScript sin frameworks · jsPDF · Vercel · APIs de Drive, Sheets y Gmail · Power BI'],
     ],
     cuerpo: [
-      ['h', 'El punto de partida'],
-      ['p', 'El cliente llegó con un prototipo propio. Mostraba el formulario, pero no incluía las fotos en el PDF y no enviaba ni guardaba nada. Lo usé como referencia de contenido y de flujo, y construí la app desde ahí.'],
+      ['h', 'El problema'],
+      ['lista', [
+        'Carga manual: cada recorrida era una planilla en papel de 28 ítems.',
+        'Sin trazabilidad: no había forma de saber qué informe se hizo, cuándo ni qué encontró.',
+        'Cero métricas: nadie podía responder qué no se cumple ni en qué sector.',
+      ]],
       ['decision', 'Que la persona de negocio no tenga que tocar código', 'Una opción era un script de Google que había que pegar y publicar en la cuenta de quien administra el proyecto. La descarté. La app habla directo con Drive, Sheets y Gmail desde una cuenta propia del proyecto, que se conecta una sola vez. A la persona de negocio solo se le comparten la planilla y la carpeta.'],
       ['decision', 'El informe se arma en el celular', 'El PDF, con resumen, detalle por bloque y anexo de fotos, se genera en el dispositivo del inspector. El servidor no hace trabajo pesado y, si el envío falla, el inspector descarga el PDF y no pierde la recorrida. Las fotos se comprimen antes, a unos 200 KB cada una, para entrar en el límite de 4,5 MB por envío.'],
       ['decision', 'Los datos, pensados para el dashboard desde el primer día', 'Cada recorrida escribe en una planilla una fila con el resumen y 28 filas, una por ítem. Ese formato largo es el que Power BI necesita para cruzar sector por ítem, rankear lo que no se cumple y listar cada desvío con su informe.', 'La fórmula de cumplimiento todavía no está acordada. Propuse que un cumplimiento parcial valga medio punto y que lo que no aplica quede afuera. Hasta validarla con el cliente, la app no colorea el porcentaje.'],
       ['decision', 'Un reintento no duplica nada', 'Cada recorrida tiene un identificador: si el celular reintenta el envío, no se crea otra fila ni sale otro mail. El borrador, fotos incluidas, queda guardado en el equipo y sobrevive a una recarga.'],
-      ['decision', 'Lista para mudarse a Microsoft 365', 'El prototipo del cliente ya hablaba de SharePoint y Power Automate. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login. Estimé unos 3 días de desarrollo y entre 2 y 4 semanas en total, según los tiempos de IT.', 'Hoy corre en el plan gratuito de Vercel, que es para uso no comercial. Es un riesgo aceptado y avisado al cliente; la mudanza a Microsoft lo resuelve.'],
+      ['decision', 'Lista para mudarse a Microsoft 365', 'Bagó trabaja con Microsoft 365. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login. Estimé unos 3 días de desarrollo y entre 2 y 4 semanas en total, según los tiempos de IT.', 'Hoy corre en el plan gratuito de Vercel, que es para uso no comercial. Es un riesgo aceptado y avisado al cliente; la mudanza a Microsoft lo resuelve.'],
       ['h', 'Qué construí'],
       ['lista', [
         'Formulario en tres pasos: datos de la recorrida, evaluación por bloques con el avance en vivo, y revisión con firmas.',
