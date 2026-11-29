@@ -4,9 +4,9 @@
 const { SITE } = require('./contenido');
 
 const HOME = {
-  titulo: 'I build product.<br><em>With teams and with my own hands.</em>',
+  titulo: 'I build products people use.<br><em>With teams, and also from zero to production.</em>',
   bajada:
-    'Eight years doing product at Mercado Libre, Rappi, Henry and Bigbox, across e-commerce, marketplaces, delivery and EdTech. Today I also build end to end, from the idea to a product in use, with AI as a daily working tool.',
+    'Eight years doing product. Mercado Libre, Rappi, Henry and Bigbox: e-commerce, marketplaces, delivery and EdTech. And on the side, my own products, taken from idea to production with AI. Today they are used by a Biogénesis Bagó plant, Tecla’s clients and my own family.',
   metricas: [
     { valor: '4.5%', antes: '2.58%', texto: 'End-to-end conversion with personalization, in one month', donde: 'Bigbox' },
     { valor: '3.4%', antes: '1.4%', texto: 'Repurchase with a thank-you loop. The goal was 2%', donde: 'Bigbox' },
@@ -14,10 +14,10 @@ const HOME = {
     { valor: '−35%', texto: 'Grading operating cost with the OpenAI API', donde: 'Henry' },
   ],
   principios: [
-    ['People first.', 'Every project starts with someone specific and their problem: a teacher, a coach, a relative, a group of friends.'],
-    ['Decisions, in writing.', 'Every product has its trade-offs documented: what I chose, why, and what I left out.'],
-    ['The minimum that validates.', 'Zero cost until there is demand. A backend when it is needed, not before.'],
-    ['AI every day.', 'I build with Claude Code, v0 and Cursor. What to build and what to leave out is my call.'],
+    ['The problem first.', 'I do not start with the technology. I start with someone specific and what they struggle with: a safety inspector, a teacher, a coach, a relative.'],
+    ['Decisions, in writing.', 'What I chose, why, and what I left out. Every product has its trade-offs documented.'],
+    ['The minimum that validates.', 'Zero cost until there is demand. The backend arrives when there is something to keep, not before.'],
+    ['AI, every day.', 'I build with Claude Code, v0 and Cursor. But what to build and what to leave out is my call.'],
   ],
 };
 
@@ -205,6 +205,45 @@ const CASOS = [
 
   // ---------------------------------------------------------- OWN PROJECTS
   {
+    slug: 'recorridas-syh',
+    tipo: 'propio',
+    cliente: true,
+    nombre: 'Recorridas SyH',
+    periodo: '2026',
+    estado: ['live', 'In daily use'],
+    arte: 'recorridas',
+    corto: 'Health and safety inspections at a Biogénesis Bagó plant, from paper to phone to Power BI.',
+    titulo: 'From a paper form to a dashboard, at zero cost',
+    bajada:
+      'The Health and Safety department at the Biogénesis Bagó plant in Monte Grande runs inspection walks with a 28-item form filled in by hand. They asked to move it to the phone, get a PDF report with photos and measure compliance in Power BI. With one condition: no budget for paid services.',
+    nota: 'The code is private because it is an internal tool for the client. The illustration shows no real data.',
+    meta: [
+      ['Role', 'Product, design and development'],
+      ['Client', 'Biogénesis Bagó, Health and Safety at the Monte Grande plant'],
+      ['Status', 'In production. Bagó has used it every day since November 29, 2026'],
+      ['Stack', 'Framework-free JavaScript · jsPDF · Vercel · Drive, Sheets and Gmail APIs · Power BI'],
+    ],
+    cuerpo: [
+      ['h', 'The starting point'],
+      ['p', 'The client came with a prototype of their own. It showed the form, but it left the photos out of the PDF and did not send or store anything. I used it as a reference for content and flow, and built the app from there.'],
+      ['decision', 'The business owner never touches code', 'One option was a Google script that had to be pasted and published in the account of whoever runs the project. I dropped it. The app talks directly to Drive, Sheets and Gmail from a dedicated project account, connected once. The business owner only gets the spreadsheet and the folder shared with them.'],
+      ['decision', 'The report is built on the phone', 'The PDF, with a summary, detail by section and a photo appendix, is generated on the inspector’s device. The server does no heavy lifting and, if sending fails, the inspector downloads the PDF and keeps the inspection. Photos are compressed first, to about 200 KB each, to fit the 4.5 MB limit per request.'],
+      ['decision', 'Data shaped for the dashboard from day one', 'Each inspection writes one summary row and 28 rows, one per item, to a spreadsheet. That long format is what Power BI needs to cross sector by item, rank what fails and list every finding with its report.', 'The compliance formula is not agreed yet. I proposed that partial compliance counts as half a point and that non-applicable items are left out. Until the client validates it, the app does not color the percentage.'],
+      ['decision', 'A retry never duplicates', 'Each inspection has an ID: if the phone retries, no extra row is written and no second email goes out. The draft, photos included, stays on the device and survives a reload.'],
+      ['decision', 'Ready to move to Microsoft 365', 'The client’s prototype already mentioned SharePoint and Power Automate. I split the code into layers so the move is cheap: the screen, the PDF and the rules stay; only the storage and sending piece and the login get replaced. I estimated about 3 days of development and 2 to 4 weeks overall, depending on IT.', 'It currently runs on Vercel’s free plan, which is for non-commercial use. It is an accepted risk, flagged to the client; the move to Microsoft solves it.'],
+      ['h', 'What I built'],
+      ['lista', [
+        'A three-step form: inspection details, evaluation by section with live progress, and review with signatures.',
+        'The 28 items grouped into 6 themed sections, keeping the original order and numbering.',
+        'An item that fails, or only partly complies, cannot be sent without a note.',
+        'Designed for phone and tablet, with the section list on the side on larger screens.',
+        'Email report with the PDF attached, a copy in Drive and results in the spreadsheet Power BI reads.',
+        'Server-side login and minimum permissions: the app only sees the files it created and can only send email, not read it.',
+      ]],
+    ],
+    herramientas: 'Claude Code · JavaScript · jsPDF · Vercel · Google APIs · Power BI',
+  },
+  {
     slug: 'donar',
     tipo: 'propio',
     nombre: 'donAR',
@@ -329,23 +368,27 @@ const CASOS = [
     tipo: 'propio',
     nombre: 'Tecla',
     periodo: '2026',
-    estado: ['live', 'Live · validating'],
-    imagen: { src: 'img/tecla.png', alt: 'Tecla website, teachers section' },
-    corto: 'IT repair and support for public school teachers in Buenos Aires, on a zero-cost architecture.',
-    titulo: 'Validating demand before investing a single peso',
+    estado: ['live', 'Live · first cohort'],
+    imagen: { src: 'img/tecla.png', alt: 'Tecla Cursos home page on a phone' },
+    corto: 'Short live AI courses, with their own classroom and certificate. Plus IT support and help for public school teachers.',
+    titulo: 'From validating demand to selling AI courses',
     bajada:
-      'Tecla has two units: IT repair and support for teachers in the Buenos Aires province school system. The support unit serves about 10 clients a month. The business plan is my MBA thesis.',
+      'Tecla started with two service units, IT repair and support for teachers in the Buenos Aires province school system, to validate demand before investing. Since November 2026 its main unit is Tecla Cursos: short AI courses, live and in small groups, with its own classroom and certificate. Support, which serves about 10 clients a month, and Teachers are still running. The business plan is my MBA thesis.',
     links: [['See site', 'https://www.somostecla.com'], ['Code', 'https://github.com/gaston-perez-art/tecla']],
     meta: [
-      ['Role', 'Co-founder'],
-      ['Status', 'In production on its own domain, validating the market'],
-      ['Stack', 'HTML · CSS · JS · Cloudflare · GitHub Pages · Google Forms · GA4'],
-      ['Monthly cost', 'Zero'],
+      ['Role', 'Co-founder. Product, design, development and teaching'],
+      ['Status', 'In production on its own domain. The first cohort starts on December 1, 2026'],
+      ['Stack', 'HTML · CSS · JS, no build · Firebase Auth and Firestore · GitHub Pages · Cloudflare · GA4'],
+      ['Infrastructure cost', 'Zero'],
     ],
     cuerpo: [
-      ['h', 'Two businesses, one landing page'],
-      ['p', 'A switch at the top separates the two units. The site does not sell or charge: it presents, measures and collects leads.'],
-      ['decision', 'Zero-cost serverless', 'Hosting on GitHub Pages, DNS on Cloudflare, leads to Google Sheets through a form and analytics in GA4. There is no server to maintain. When the teacher product needs to store the user’s work, that is when a backend is justified.', 'No accounts or own data for now. That is right while the question is whether there is demand.'],
+      ['h', 'Three units, one site'],
+      ['p', 'The home page is the course catalog, and each course has its own page. Support and Teachers live on a separate page, with the switch that has separated the two units from the start. The old links to each unit still work.'],
+      ['p', 'Courses run four classes over two weeks, by level: AI Fundamentals, for complete beginners; Your website with AI, for entrepreneurs; and Sell with AI, for businesses, with a cohort in 2027. The premise is no exercises: each student brings something they struggle with and leaves with it solved with AI.'],
+      ['decision', 'The backend arrives when there is something to keep', 'While the question was whether there was demand, the site had no accounts and no data of its own. Courses brought something to keep: each class’s content, progress, assignments and certificates. Only then did I add a classroom, Mi Tecla, with Google sign-in and Firestore, on Firebase’s free plan.', 'Class content does not live in the repo, which is public. It is uploaded from the classroom’s admin panel and only enrolled students can read it.'],
+      ['decision', 'Enrolling is a conversation', 'There is no checkout. The enroll button opens WhatsApp with a prefilled message: the course, the date and what the person wants to solve with AI. The course starts from a real case, so the case arrives before the student does.'],
+      ['decision', 'A new course is a data object', 'Courses, dates, launch price, seats and FAQs live in a single file. Adding a cohort means adding its dates; the ones already started hide themselves, and the launch price returns to list price when it expires. The seats shown are real numbers only.'],
+      ['decision', 'If quality checks fail, it does not ship', 'Before every release a script measures the site at 8 widths and 4 heights: consistent covers, a complete price column, nothing clipped and no horizontal overflow. When a new kind of bug shows up, a check gets added instead of trusting a visual pass.'],
       ['h', 'From thesis to market'],
       ['p', 'Tecla’s business plan is the final project of my MBA at Universidad de Palermo. The site is the market validation of that plan.'],
     ],
@@ -413,7 +456,7 @@ const SOBRE = {
     'I learned technology on the side. While working at the factory I gave private Excel and Python lessons, and in 2018 I co-founded Mobius, an app that replicated the way lost loved ones used to talk, using machine learning. It did not scale. But there I built my first team and saw an idea of mine working for the first time.',
     'In 2021 I landed my first formal product role, as a remote Product Owner for a startup in Lima. That same year I finished Coderhouse’s Product Manager course in the top 10% of my cohort and joined the company. Then came Rappi, Henry, Mercado Libre and Bigbox.',
     'And I never stopped studying. I took five Coderhouse courses, Reforge and Product School, and in 2023 I started the MBA at Universidad de Palermo. I finished coursework with a 9.13 GPA (out of 10) and in November 2026 I defend my thesis: the business plan for Tecla, which I also took to market to validate.',
-    'I started on an assembly line and I am finishing an MBA. The factory taught me to look at the whole process and improve what already works. The MBA taught me to think about the business behind every product decision. I use both every day, with teams and with my own hands.',
+    'I started on an assembly line and I am finishing an MBA. The factory taught me to look at the whole process and improve what already works. The MBA taught me to think about the business behind every product decision. I use both every day: when I lead a team and when I take something from zero to production.',
   ],
   trayectoria: [
     ['2026 – today', 'Senior Product Owner', 'Bigbox', 'bigbox'],

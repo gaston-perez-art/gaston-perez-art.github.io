@@ -20,12 +20,12 @@ const UI = {
     skip: 'Ir al contenido', inicio: 'Inicio', nav: ['Trabajo', 'Proyectos', 'Sobre mí'], contacto: 'Contacto', principal: 'Principal',
     tema: 'Cambiar entre modo claro y oscuro',
     footBig: '¿Construimos algo?', footNota: 'Este sitio también lo construí yo: HTML y CSS generados desde un archivo de contenido.', codigo: 'Código',
-    leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', tradeoff: 'A cambio',
+    leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', paraCliente: 'Para un cliente', tradeoff: 'A cambio',
     herramientas: 'Herramientas', siguiente: 'Siguiente', trabajo: 'Trabajo', proyectos: 'Proyectos',
     notaEmpresa: 'Contado sin pantallas ni datos internos: la interfaz de la portada es una ilustración. Las métricas son las que comparto públicamente en mi perfil.',
     avail: 'Buenos Aires · abierto a nuevas conversaciones', verCasos: 'Ver casos', verConstrui: 'Ver lo que construí', empresas: 'Empresas', impacto: 'Impacto',
     secTrabajo: ['01 · Trabajo', 'Producto en empresas que operan a escala', 'Cuatro casos contados por sus decisiones: qué problema había, qué elegí, qué resigné y qué pasó.'],
-    secProyectos: ['02 · Proyectos', 'Lo que construyo con mis manos', (n) => `${n} productos de punta a punta. Cada uno resuelve un problema real de alguien que conozco, y cada uno tiene una decisión que lo define.`],
+    secProyectos: ['02 · Proyectos', 'De la idea a producción', (n) => `${n} productos. Cada uno nació de un problema real de una persona u organización concreta. Y cada uno tiene una decisión que lo define.`],
     numeros: { 5: 'Cinco', 6: 'Seis', 7: 'Siete' },
     comienzos: 'Donde empecé', deslizar: 'Deslizá para ver el diagrama completo',
     marquee: ['Discovery', '0 → 1', 'Marketplaces', 'IA aplicada', 'Growth', 'E-commerce', 'Delivery', 'EdTech'],
@@ -46,12 +46,12 @@ const UI = {
     skip: 'Skip to content', inicio: 'Home', nav: ['Work', 'Projects', 'About'], contacto: 'Contact', principal: 'Main',
     tema: 'Switch between light and dark mode',
     footBig: 'Shall we build something?', footNota: 'I built this site too: HTML and CSS generated from a content file.', codigo: 'Code',
-    leerCaso: 'Read the case', verProyecto: 'See the project', tradeoff: 'The cost',
+    leerCaso: 'Read the case', verProyecto: 'See the project', paraCliente: 'For a client', tradeoff: 'The cost',
     herramientas: 'Tools', siguiente: 'Next', trabajo: 'Work', proyectos: 'Projects',
     notaEmpresa: 'Told without internal screens or data: the interface on the cover is an illustration. The metrics are the ones I share publicly on my profile.',
     avail: 'Buenos Aires · open to new conversations', verCasos: 'See cases', verConstrui: 'See what I built', empresas: 'Companies', impacto: 'Impact',
     secTrabajo: ['01 · Work', 'Product at companies operating at scale', 'Four cases told through their decisions: what the problem was, what I chose, what I gave up and what happened.'],
-    secProyectos: ['02 · Projects', 'What I build with my own hands', (n) => `${n} end-to-end products. Each one solves a real problem for someone I know, and each one has a decision that defines it.`],
+    secProyectos: ['02 · Projects', 'From idea to production', (n) => `${n} products. Each one was born from a real problem of a specific person or organization. And each one has a decision that defines it.`],
     numeros: { 5: 'Five', 6: 'Six', 7: 'Seven' },
     comienzos: 'Where I started', deslizar: 'Swipe to see the full diagram',
     marquee: ['Discovery', '0 → 1', 'Marketplaces', 'Applied AI', 'Growth', 'E-commerce', 'Delivery', 'EdTech'],
@@ -270,11 +270,12 @@ ${body}
   // Fondo de color propio para cada proyecto, igual en modo claro y oscuro.
   const TINTES = {
     donar: ['#5aa2f0', '#123a78'],
-    'billetera-hogar': ['#f08a6c', '#3b1810'],
+    'billetera-hogar': ['#f2c94c', '#4a3608'],
     heart: ['#e98a8a', '#4a1a22'],
     tecla: ['#f5c7a2', '#b9572f'],
     'entrena-con-jime': ['#e9b7c7', '#7d3b52'],
     fulbito: ['#6a5bd6', '#16122b'],
+    'recorridas-syh': ['#7fd1b9', '#0f3b33'],
   };
   const tinte = (slug) => (TINTES[slug] ? `--t1:${TINTES[slug][0]};--t2:${TINTES[slug][1]}` : '');
 
@@ -284,6 +285,7 @@ ${body}
     return `<a class="proj rev${cls}" href="proyectos/${c.slug}.html">
   <div class="proj-media tinte" style="view-transition-name:shot-${c.slug};${tinte(c.slug)}">${arte(c, assets(base))}</div>
   <div class="proj-body">
+    ${c.cliente ? `<p class="proj-k">${t.paraCliente}</p>` : ''}
     <div class="proj-top"><h3>${esc(c.nombre)}</h3><span class="badge ${c.estado[0]}">${esc(c.estado[1])}</span></div>
     <p>${esc(c.corto)}</p>
     <span class="more">${t.verProyecto}</span>
@@ -314,7 +316,7 @@ ${body}
     const body = `<article class="cs">
   <header class="cs-head w">
     <a class="back" href="../index.html#${carpeta}">← ${c.tipo === 'empresa' ? t.trabajo : t.proyectos}</a>
-    <p class="eyebrow">${esc(c.nombre)} · ${esc(c.periodo)}${c.estado ? ` · <span class="badge ${c.estado[0]}">${esc(c.estado[1])}</span>` : ''}</p>
+    <p class="eyebrow">${c.cliente ? `${t.paraCliente} · ` : ''}${esc(c.nombre)} · ${esc(c.periodo)}${c.estado ? ` · <span class="badge ${c.estado[0]}">${esc(c.estado[1])}</span>` : ''}</p>
     <h1>${esc(c.titulo)}</h1>
     <p class="lede">${esc(c.bajada)}</p>
     ${c.links && c.links.length ? `<p class="cta-row">${c.links.map(([x, h], k) => `<a class="btn${k ? ' btn-ghost' : ''}" href="${h}">${esc(x)} ↗</a>`).join('')}</p>` : ''}

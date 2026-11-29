@@ -25,6 +25,27 @@ const es = {
       ['Demo', 'Build web con una base falsa en el navegador, publicada en GitHub Pages'],
     ],
   },
+  'recorridas-syh': {
+    resumen: [
+      ['Problema', 'Las recorridas de seguridad e higiene se completan a mano, y el cliente ahora quiere medir el cumplimiento: qué no se cumple, en qué sector y con qué frecuencia.'],
+      ['Para quién', 'Los inspectores de SyH que recorren la planta, y quienes reciben el informe y siguen los desvíos.'],
+      ['Qué resuelve', 'La recorrida se carga en el celular, el informe en PDF con fotos sale por mail y cada respuesta queda en una planilla que lee Power BI.'],
+      ['Estado', 'En producción: Bagó la usa todos los días desde el 29 de noviembre de 2026.'],
+    ],
+    funciones: [
+      ['Inspector', ['Cargar fecha, sector, local, inspector y responsable', 'Evaluar cada ítem: cumple, cumple parcial, no cumple o no aplica', 'Sumar una observación y hasta 3 fotos por ítem', 'Pasar de bloque con pendientes y ver cuántos faltan', 'Revisar los desvíos, firmar y enviar', 'Retomar un borrador, o descargar el PDF si el envío falla']],
+      ['Quien recibe', ['Mail con el PDF: resumen, detalle por bloque y anexo de fotos', 'Link al PDF guardado en Drive', 'Planilla con una fila por recorrida y una por ítem']],
+      ['Dashboard propuesto', ['Cumplimiento general y tendencia mensual', 'Matriz sector por ítem como mapa de calor', 'Ranking de ítems con más desvíos', 'Tabla de desvíos con observación y link al informe']],
+    ],
+    arquitectura: [
+      ['App', 'Un HTML con JavaScript sin frameworks. Fotos comprimidas con canvas y PDF con jsPDF, en el dispositivo'],
+      ['Borrador', 'localStorage e IndexedDB: lo cargado y las fotos sobreviven a una recarga'],
+      ['Servidor', 'Funciones en Vercel: login con cookie de sesión y un endpoint que valida y envía'],
+      ['Google', 'Drive, Sheets y Gmail por sus APIs, sin librerías ni Apps Script. Permisos drive.file y gmail.send'],
+      ['Métricas', 'Google Sheets en formato largo, leído por Power BI con su conector oficial'],
+      ['Pruebas', 'Servidor local que simula Google y deja el PDF, las filas y el mail en una carpeta para revisarlos'],
+    ],
+  },
   'billetera-hogar': {
     resumen: [
       ['Problema', 'La planilla de gastos de la casa era lenta desde el celular, tenía errores de carga y los pagos fijos se cargaban dos veces.'],
@@ -68,23 +89,27 @@ const es = {
   },
   tecla: {
     resumen: [
-      ['Problema', 'Dos negocios de servicios sin presencia online y una pregunta abierta: ¿hay demanda suficiente para invertir?'],
-      ['Para quién', 'Personas y pymes que necesitan servicio técnico, y docentes bonaerenses que necesitan ayuda con lo digital.'],
-      ['Qué resuelve', 'Una landing con las dos unidades que presenta, mide y junta contactos, sin cobrar nada todavía.'],
-      ['Estado', 'En producción con dominio propio. La unidad de Soporte atiende unos 10 clientes por mes.'],
+      ['Problema', 'Mucha gente nunca usó IA, o la probó y no le encontró la vuelta. Y dos negocios de servicios que necesitaban saber si había demanda antes de invertir.'],
+      ['Para quién', 'Personas, emprendedores y negocios que quieren resolver algo concreto con IA. Y personas y pymes que necesitan servicio técnico, y docentes bonaerenses.'],
+      ['Qué resuelve', 'Cursos de cuatro clases en vivo donde cada alumno resuelve un caso propio, con aula y certificado. Las unidades de servicios presentan, miden y juntan contactos.'],
+      ['Estado', 'En producción con dominio propio. La primera cohorte de cursos arranca el 1 de diciembre de 2026. Soporte atiende unos 10 clientes por mes.'],
     ],
     funciones: [
-      ['Sitio', ['Switch entre Soporte técnico y Para docentes, con color propio por unidad', 'Botón de contacto fijo que abre el formulario', 'Equipo con foto y LinkedIn, y la cinta de empresas donde trabajamos', 'Diseño mobile-first']],
-      ['Crecimiento', ['Cada contacto entra directo a una planilla de Google', 'Analítica con GA4', 'SEO: datos estructurados, sitemap y Open Graph']],
+      ['Alumno', ['Elegir el curso por nivel, con fecha, horario y precio', 'Inscribirse por WhatsApp con el curso y su caso ya escritos', 'Entrar al aula con su cuenta de Google', 'Ver el contenido de cada clase, el link en vivo y la grabación', 'Entregar sus trabajos', 'Descargar el certificado en PDF y sumarlo a LinkedIn']],
+      ['Administración del aula', ['Crear cursos y publicar el contenido de cada clase', 'Habilitar alumnos al confirmar el pago, con bienvenida por WhatsApp', 'Cargar asistencias y ver entregas', 'Emitir el certificado']],
+      ['Soporte y Docentes', ['Switch entre Soporte técnico y Para docentes, con color propio por unidad', 'Cada contacto entra directo a una planilla de Google']],
+      ['Negocio', ['Precio de lanzamiento con fecha límite que vuelve solo al de lista', 'Cupos y cohortes que se actualizan desde un solo archivo', 'Botón de arrepentimiento, como pide la ley de defensa del consumidor', 'SEO por curso: datos estructurados, sitemap y Open Graph']],
     ],
     arquitectura: [
-      ['Sitio', 'Un solo HTML con CSS y JS, sin build'],
-      ['Hosting', 'GitHub Pages con dominio propio y HTTPS'],
-      ['Contactos', 'Google Forms guarda cada lead en Google Sheets'],
-      ['Analítica', 'Google Analytics 4'],
-      ['Costo mensual', 'Cero. No hay servidor que mantener'],
+      ['Sitio', 'HTML, CSS y JS sin build. La home y las páginas de curso comparten un CSS y un JS, y cada curso se arma desde un objeto de datos'],
+      ['Aula', 'Firebase Auth con Google y Firestore, con reglas de seguridad propias'],
+      ['Contenido', 'Fuera del repo público: se sube desde el panel y lo leen solo los alumnos habilitados'],
+      ['Hosting', 'GitHub Pages con dominio propio y DNS en Cloudflare'],
+      ['Calidad', 'Un script mide 8 anchos y 4 altos antes de cada publicación. Si falla, no se publica'],
+      ['Costo', 'Cero en infraestructura: planes gratuitos de GitHub Pages y Firebase'],
     ],
   },
+
   'entrena-con-jime': {
     resumen: [
       ['Problema', 'Una entrenadora con método propio, sin presencia online y armando cada plan a mano.'],
@@ -146,6 +171,27 @@ const en = {
       ['Demo', 'Web build with a fake database in the browser, published on GitHub Pages'],
     ],
   },
+  'recorridas-syh': {
+    resumen: [
+      ['Problem', 'Health and safety inspections are filled in by hand, and the client now wants to measure compliance: what fails, in which sector and how often.'],
+      ['Who it is for', 'The H&S inspectors who walk the plant, and the people who get the report and follow up on findings.'],
+      ['What it solves', 'The inspection is entered on a phone, a PDF report with photos goes out by email and every answer lands in a spreadsheet Power BI reads.'],
+      ['Status', 'In production: Bagó has used it every day since November 29, 2026.'],
+    ],
+    funciones: [
+      ['Inspector', ['Enter date, sector, area, inspector and person in charge', 'Rate each item: complies, partly complies, fails or not applicable', 'Add a note and up to 3 photos per item', 'Move on with pending items and see how many are left', 'Review findings, sign and send', 'Resume a draft, or download the PDF if sending fails']],
+      ['Recipients', ['Email with the PDF: summary, detail by section and photo appendix', 'Link to the PDF stored in Drive', 'Spreadsheet with one row per inspection and one per item']],
+      ['Proposed dashboard', ['Overall compliance and monthly trend', 'Sector by item matrix as a heat map', 'Ranking of items with the most findings', 'Findings table with note and link to the report']],
+    ],
+    arquitectura: [
+      ['App', 'One HTML file with framework-free JavaScript. Photos compressed with canvas and PDF built with jsPDF, on the device'],
+      ['Draft', 'localStorage and IndexedDB: entries and photos survive a reload'],
+      ['Server', 'Vercel functions: session-cookie login and one endpoint that validates and sends'],
+      ['Google', 'Drive, Sheets and Gmail through their APIs, no libraries and no Apps Script. drive.file and gmail.send scopes'],
+      ['Metrics', 'Google Sheets in long format, read by Power BI through its official connector'],
+      ['Testing', 'A local server that simulates Google and drops the PDF, the rows and the email in a folder for review'],
+    ],
+  },
   'billetera-hogar': {
     resumen: [
       ['Problem', 'The household expense spreadsheet was slow on a phone, error-prone, and fixed payments had to be entered twice.'],
@@ -189,23 +235,27 @@ const en = {
   },
   tecla: {
     resumen: [
-      ['Problem', 'Two service businesses with no online presence and an open question: is there enough demand to invest?'],
-      ['Who it is for', 'People and small businesses that need IT support, and public school teachers who need help with digital tools.'],
-      ['What it solves', 'A landing page for both units that presents, measures and collects leads, without charging anything yet.'],
-      ['Status', 'In production on its own domain. The support unit serves about 10 clients a month.'],
+      ['Problem', 'Many people have never used AI, or tried it and could not make it work for them. And two service businesses needed to know whether there was demand before investing.'],
+      ['Who it is for', 'People, entrepreneurs and businesses who want to solve something specific with AI. And people and small businesses who need IT support, and public school teachers.'],
+      ['What it solves', 'Four-class live courses where each student solves a case of their own, with a classroom and a certificate. The service units present, measure and collect leads.'],
+      ['Status', 'In production on its own domain. The first course cohort starts on December 1, 2026. Support serves about 10 clients a month.'],
     ],
     funciones: [
-      ['Site', ['Switch between IT Support and For Teachers, each with its own color', 'Sticky contact button that opens the form', 'Team with photos and LinkedIn, and a ribbon of companies where we worked', 'Mobile-first design']],
-      ['Growth', ['Every lead goes straight into a Google Sheet', 'Analytics with GA4', 'SEO: structured data, sitemap and Open Graph']],
+      ['Student', ['Pick a course by level, with date, schedule and price', 'Enroll through WhatsApp with the course and their case prefilled', 'Sign in to the classroom with a Google account', 'See each class’s content, the live link and the recording', 'Hand in assignments', 'Download the certificate as a PDF and add it to LinkedIn']],
+      ['Classroom admin', ['Create courses and publish each class’s content', 'Enroll students once payment is confirmed, with a WhatsApp welcome', 'Log attendance and review assignments', 'Issue the certificate']],
+      ['Support and Teachers', ['Switch between IT Support and For Teachers, each with its own color', 'Every lead goes straight to a Google spreadsheet']],
+      ['Business', ['Launch price with a deadline that returns to list price on its own', 'Seats and cohorts updated from a single file', 'A cancellation button, as consumer protection law requires', 'Per-course SEO: structured data, sitemap and Open Graph']],
     ],
     arquitectura: [
-      ['Site', 'A single HTML file with CSS and JS, no build step'],
-      ['Hosting', 'GitHub Pages with its own domain and HTTPS'],
-      ['Leads', 'Google Forms stores each lead in Google Sheets'],
-      ['Analytics', 'Google Analytics 4'],
-      ['Monthly cost', 'Zero. No server to maintain'],
+      ['Site', 'HTML, CSS and JS with no build. The home and course pages share one CSS and one JS file, and each course is built from a data object'],
+      ['Classroom', 'Firebase Auth with Google and Firestore, with its own security rules'],
+      ['Content', 'Outside the public repo: uploaded from the admin panel and readable only by enrolled students'],
+      ['Hosting', 'GitHub Pages with its own domain and DNS on Cloudflare'],
+      ['Quality', 'A script measures 8 widths and 4 heights before every release. If it fails, it does not ship'],
+      ['Cost', 'Zero infrastructure cost: free plans of GitHub Pages and Firebase'],
     ],
   },
+
   'entrena-con-jime': {
     resumen: [
       ['Problem', 'A coach with her own method, no online presence, building every plan by hand.'],

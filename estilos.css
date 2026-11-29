@@ -145,6 +145,7 @@ a:hover .more::after { margin-left: 4px; }
 .proj-media { background: var(--bg2); aspect-ratio: 4 / 3.4; display: flex; align-items: flex-end; justify-content: center; padding: 28px 28px 0; overflow: hidden; }
 .proj-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .proj-body p { margin: 0; color: var(--fg2); font-size: 15.5px; }
+.proj-body .proj-k { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 600; }
 .proj-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .proj h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -0.01em; }
 
@@ -258,6 +259,23 @@ a:hover .phone { transform: translateY(-2px); }
 .s-fb-top { fill: #2e2752; stroke: #f2b736; stroke-width: 1.2; }
 .s-fb-n { fill: #fff; font: 700 15px var(--sans); }
 .s-fb-name { fill: #4a4370; }
+.s-rc-bg { fill: #f4f7f6; }
+.s-rc-k { fill: #4f7a70; font: 700 13px var(--sans); letter-spacing: .14em; }
+.s-rc-h { fill: #12332d; font: 700 30px var(--sans); }
+.s-rc-on { fill: #1f8a70; }
+.s-rc-off { fill: #d5e2de; }
+.s-rc-card { fill: #fff; stroke: #e1e9e6; }
+.s-rc-n { fill: #12332d; font: 700 15px var(--sans); }
+.s-rc-line { fill: #dfe7e4; }
+.s-rc-opt { fill: #f4f7f6; stroke: #dfe7e4; }
+.s-rc-t { fill: #6b8580; font: 600 14px var(--sans); }
+.s-rc-C { fill: #1f8a70; }
+.s-rc-CP { fill: #d99a1e; }
+.s-rc-NC { fill: #d0493a; }
+.s-rc-tsel { fill: #fff; font: 700 14px var(--sans); }
+.s-rc-foto { fill: #b9ccc6; }
+.s-rc-btn { fill: #12332d; }
+.s-rc-tbtn { fill: #fff; font: 600 16px var(--sans); }
 
 /* ---------------------------------------------------------------- reveal */
 .rev { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
@@ -625,3 +643,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-even
   .logo-txt { font-size: 13px; white-space: nowrap; }
 }
 @media (max-width: 680px) { .logos-row img[alt="Bigbox"] { max-height: 16px; } }
+
+/* Mobile y Safari: la captura se centra sin depender del cálculo de flex (Safari la corría a la derecha). */
+.proj-media .phone, .cs-hero .phone { position: relative; }
+.proj-media .phone img, .cs-hero .phone img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+/* Pantallas táctiles: sin zoom de hover pegado al tocar y sin la transición de portada entre páginas. */
+@media (hover: none) {
+  a:hover .phone, a:hover .proj-media .phone img, a:hover .proj-media .phone svg { transform: none !important; }
+  .proj:hover, .case:hover { transform: none; }
+}
+@media (hover: none), (max-width: 860px) { @view-transition { navigation: none; } }

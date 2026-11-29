@@ -14,9 +14,9 @@ const SITE = {
 };
 
 const HOME = {
-  titulo: 'Construyo producto.<br><em>Con equipos y con mis manos.</em>',
+  titulo: 'Construyo productos que se usan.<br><em>En equipo, y también de cero a producción.</em>',
   bajada:
-    'Ocho años haciendo producto en Mercado Libre, Rappi, Henry y Bigbox, en e-commerce, marketplaces, delivery y EdTech. Hoy además construyo de punta a punta, de la idea al producto en uso, con IA como herramienta de trabajo diaria.',
+    'Ocho años haciendo producto. Mercado Libre, Rappi, Henry y Bigbox: e-commerce, marketplaces, delivery y EdTech. Y en paralelo, productos propios que llevo de la idea a producción con IA. Hoy los usan una planta de Biogénesis Bagó, los clientes de Tecla y mi propia familia.',
   metricas: [
     { valor: '4,5%', antes: '2,58%', texto: 'Conversión end-to-end con personalización, en un mes', donde: 'Bigbox' },
     { valor: '3,4%', antes: '1,4%', texto: 'Recompra con un loop de agradecimiento. El objetivo era 2%', donde: 'Bigbox' },
@@ -24,10 +24,10 @@ const HOME = {
     { valor: '−35%', texto: 'Costo operativo de corrección con la API de OpenAI', donde: 'Henry' },
   ],
   principios: [
-    ['Primero la persona.', 'Cada proyecto empieza por alguien concreto y su problema: un docente, una entrenadora, un familiar, un grupo de amigos.'],
-    ['Las decisiones, por escrito.', 'Cada producto tiene sus trade-offs documentados: qué elegí, por qué y qué dejé afuera.'],
-    ['Lo mínimo que valida.', 'Costo cero hasta que haya demanda. Backend cuando hace falta, no antes.'],
-    ['IA en el día a día.', 'Construyo con Claude Code, v0 y Cursor. Qué construir y qué dejar afuera lo decido yo.'],
+    ['Primero, el problema.', 'No arranco por la tecnología. Arranco por alguien concreto y lo que le cuesta: un inspector de seguridad, una docente, una entrenadora, un familiar.'],
+    ['Las decisiones, por escrito.', 'Qué elegí, por qué y qué dejé afuera. Cada producto tiene sus trade-offs documentados.'],
+    ['Lo mínimo que valida.', 'Costo cero hasta que haya demanda. El backend llega cuando hay algo que guardar, no antes.'],
+    ['La IA, todos los días.', 'Construyo con Claude Code, v0 y Cursor. Pero qué construir y qué dejar afuera lo decido yo.'],
   ],
 };
 
@@ -220,6 +220,45 @@ const CASOS = [
 
   // ---------------------------------------------------------- PROPIOS
   {
+    slug: 'recorridas-syh',
+    tipo: 'propio',
+    cliente: true,
+    nombre: 'Recorridas SyH',
+    periodo: '2026',
+    estado: ['live', 'En uso diario'],
+    arte: 'recorridas',
+    corto: 'Las inspecciones de seguridad e higiene de una planta de Biogénesis Bagó, del papel al celular y a Power BI.',
+    titulo: 'Del formulario en papel al dashboard, con costo cero',
+    bajada:
+      'El Departamento de Seguridad e Higiene de la planta de Biogénesis Bagó en Monte Grande hace recorridas de inspección con un formulario de 28 ítems que se completa a mano. Pidieron llevarlo al celular, recibir un informe en PDF con fotos y medir el cumplimiento en Power BI. Con una condición: sin presupuesto para servicios pagos.',
+    nota: 'El código es privado porque es una herramienta interna del cliente. La ilustración no muestra datos reales.',
+    meta: [
+      ['Rol', 'Producto, diseño y desarrollo'],
+      ['Cliente', 'Biogénesis Bagó, Seguridad e Higiene de la Planta Monte Grande'],
+      ['Estado', 'En producción. Bagó la usa todos los días desde el 29 de noviembre de 2026'],
+      ['Stack', 'JavaScript sin frameworks · jsPDF · Vercel · APIs de Drive, Sheets y Gmail · Power BI'],
+    ],
+    cuerpo: [
+      ['h', 'El punto de partida'],
+      ['p', 'El cliente llegó con un prototipo propio. Mostraba el formulario, pero no incluía las fotos en el PDF y no enviaba ni guardaba nada. Lo usé como referencia de contenido y de flujo, y construí la app desde ahí.'],
+      ['decision', 'Que la persona de negocio no tenga que tocar código', 'Una opción era un script de Google que había que pegar y publicar en la cuenta de quien administra el proyecto. La descarté. La app habla directo con Drive, Sheets y Gmail desde una cuenta propia del proyecto, que se conecta una sola vez. A la persona de negocio solo se le comparten la planilla y la carpeta.'],
+      ['decision', 'El informe se arma en el celular', 'El PDF, con resumen, detalle por bloque y anexo de fotos, se genera en el dispositivo del inspector. El servidor no hace trabajo pesado y, si el envío falla, el inspector descarga el PDF y no pierde la recorrida. Las fotos se comprimen antes, a unos 200 KB cada una, para entrar en el límite de 4,5 MB por envío.'],
+      ['decision', 'Los datos, pensados para el dashboard desde el primer día', 'Cada recorrida escribe en una planilla una fila con el resumen y 28 filas, una por ítem. Ese formato largo es el que Power BI necesita para cruzar sector por ítem, rankear lo que no se cumple y listar cada desvío con su informe.', 'La fórmula de cumplimiento todavía no está acordada. Propuse que un cumplimiento parcial valga medio punto y que lo que no aplica quede afuera. Hasta validarla con el cliente, la app no colorea el porcentaje.'],
+      ['decision', 'Un reintento no duplica nada', 'Cada recorrida tiene un identificador: si el celular reintenta el envío, no se crea otra fila ni sale otro mail. El borrador, fotos incluidas, queda guardado en el equipo y sobrevive a una recarga.'],
+      ['decision', 'Lista para mudarse a Microsoft 365', 'El prototipo del cliente ya hablaba de SharePoint y Power Automate. Separé el código en capas para que la mudanza sea barata: la pantalla, el PDF y las reglas no cambian; se reemplazan solo la pieza que guarda y envía, y el login. Estimé unos 3 días de desarrollo y entre 2 y 4 semanas en total, según los tiempos de IT.', 'Hoy corre en el plan gratuito de Vercel, que es para uso no comercial. Es un riesgo aceptado y avisado al cliente; la mudanza a Microsoft lo resuelve.'],
+      ['h', 'Qué construí'],
+      ['lista', [
+        'Formulario en tres pasos: datos de la recorrida, evaluación por bloques con el avance en vivo, y revisión con firmas.',
+        'Los 28 ítems agrupados en 6 bloques temáticos, sin cambiar el orden ni la numeración del formulario original.',
+        'Un ítem que no cumple, o cumple a medias, no se puede enviar sin una observación.',
+        'Pensado para celular y para tablet, con la lista de bloques al costado en pantallas grandes.',
+        'Informe por mail con el PDF adjunto, copia en Drive y resultados en la planilla que lee Power BI.',
+        'Login validado en el servidor y permisos mínimos: la app solo ve los archivos que creó y solo puede mandar mails, no leerlos.',
+      ]],
+    ],
+    herramientas: 'Claude Code · JavaScript · jsPDF · Vercel · Google APIs · Power BI',
+  },
+  {
     slug: 'donar',
     tipo: 'propio',
     nombre: 'donAR',
@@ -344,23 +383,27 @@ const CASOS = [
     tipo: 'propio',
     nombre: 'Tecla',
     periodo: '2026',
-    estado: ['live', 'En vivo · validando'],
-    imagen: { src: 'img/tecla.png', alt: 'Sitio de Tecla, sección para docentes' },
-    corto: 'Servicio técnico y soporte a docentes bonaerenses, con arquitectura de costo cero.',
-    titulo: 'Validar demanda antes de invertir un peso',
+    estado: ['live', 'En vivo · primera cohorte'],
+    imagen: { src: 'img/tecla.png', alt: 'Home de Tecla Cursos en el celular' },
+    corto: 'Cursos cortos de IA en vivo, con aula propia y certificado. Y servicio técnico y soporte a docentes bonaerenses.',
+    titulo: 'De validar demanda a vender cursos de IA',
     bajada:
-      'Tecla tiene dos unidades: servicio técnico informático y soporte a docentes del sistema educativo bonaerense. La unidad de Soporte atiende unos 10 clientes por mes. El plan de negocios es mi tesis del MBA.',
+      'Tecla nació con dos unidades de servicios, técnico informático y soporte a docentes bonaerenses, para validar demanda antes de invertir. Desde noviembre de 2026 la unidad principal es Tecla Cursos: cursos cortos de IA, en vivo y en grupos chicos, con aula propia y certificado. Soporte, que atiende unos 10 clientes por mes, y Docentes siguen funcionando. El plan de negocios es mi tesis del MBA.',
     links: [['Ver sitio', 'https://www.somostecla.com'], ['Código', 'https://github.com/gaston-perez-art/tecla']],
     meta: [
-      ['Rol', 'Cofundador'],
-      ['Estado', 'En producción con dominio propio, en validación de mercado'],
-      ['Stack', 'HTML · CSS · JS · Cloudflare · GitHub Pages · Google Forms · GA4'],
-      ['Costo mensual', 'Cero'],
+      ['Rol', 'Cofundador. Producto, diseño, desarrollo y las clases'],
+      ['Estado', 'En producción con dominio propio. La primera cohorte arranca el 1 de diciembre de 2026'],
+      ['Stack', 'HTML · CSS · JS sin build · Firebase Auth y Firestore · GitHub Pages · Cloudflare · GA4'],
+      ['Costo de infraestructura', 'Cero'],
     ],
     cuerpo: [
-      ['h', 'Dos negocios, una landing'],
-      ['p', 'Un switch arriba separa las dos unidades. El sitio no vende ni cobra: presenta, mide y junta contactos.'],
-      ['decision', 'Serverless de costo cero', 'Hosting en GitHub Pages, DNS en Cloudflare, leads a Google Sheets por un formulario y analítica en GA4. No hay servidor que mantener. Cuando el producto docente necesite guardar el trabajo del usuario, recién ahí se justifica un backend.', 'Sin cuentas ni datos propios por ahora. Es lo correcto mientras la pregunta sea si hay demanda.'],
+      ['h', 'Tres unidades, un sitio'],
+      ['p', 'La home es el catálogo de cursos, y cada curso tiene su propia página. Soporte y Docentes viven en una página aparte, con el switch que separa las dos unidades desde el principio. Los links viejos de cada unidad siguen funcionando.'],
+      ['p', 'Los cursos son de cuatro clases en dos semanas, por niveles: Fundamentos de IA, para quien arranca de cero; Tu web con IA, para emprendedores; y Vendé con IA, para negocios, con cohorte en 2027. La premisa es que no se hacen ejercicios: cada alumno trae algo que le cuesta y se va con eso resuelto con IA.'],
+      ['decision', 'El backend llega cuando hay algo que guardar', 'Mientras la pregunta era si había demanda, el sitio no tenía cuentas ni datos propios. Con los cursos apareció algo que guardar: el contenido de cada clase, el progreso, las entregas y los certificados. Recién ahí sumé un aula, Mi Tecla, con login de Google y Firestore, en el plan gratuito de Firebase.', 'El contenido de las clases no vive en el repo, que es público. Se sube desde el panel del aula y solo lo leen los alumnos habilitados.'],
+      ['decision', 'La inscripción es una conversación', 'No hay checkout. El botón de inscribirme abre WhatsApp con un mensaje ya escrito: el curso, la fecha y lo que la persona quiere resolver con IA. El curso arranca de un caso real, y así ese caso llega antes que el alumno.'],
+      ['decision', 'Un curso nuevo es un objeto de datos', 'Cursos, fechas, precio de lanzamiento, cupos y preguntas frecuentes viven en un solo archivo. Sumar una cohorte es agregar sus fechas; las que ya arrancaron se ocultan solas, y el precio de lanzamiento vuelve solo al de lista cuando vence. Los cupos que se muestran son solo números reales.'],
+      ['decision', 'Si el control de calidad falla, no se publica', 'Antes de cada publicación corre un script que mide el sitio en 8 anchos y 4 altos: portadas consistentes, columna de precio entera, nada recortado y sin desborde horizontal. Cuando aparece un error nuevo, se suma un chequeo en vez de confiar en mirarlo.'],
       ['h', 'De la tesis al mercado'],
       ['p', 'El plan de negocios de Tecla es el trabajo final de mi MBA en la Universidad de Palermo. El sitio es la validación de mercado de ese plan.'],
     ],
@@ -428,7 +471,7 @@ const SOBRE = {
     'La tecnología la fui aprendiendo en paralelo. Mientras trabajaba en la fábrica daba clases particulares de Excel y de Python, y en 2018 cofundé Mobius, una app que replicaba la forma de hablar de seres queridos que ya no están, con aprendizaje automático. No escaló. Pero ahí armé mi primer equipo y vi por primera vez una idea mía funcionando.',
     'En 2021 llegó mi primer rol formal en producto, como Product Owner remoto para una startup de Lima. Ese mismo año terminé el curso de Product Manager de Coderhouse en el 10% superior de la cohorte y entré a trabajar ahí. Después vinieron Rappi, Henry, Mercado Libre y Bigbox.',
     'Y nunca dejé de estudiar. Hice cinco cursos en Coderhouse, Reforge y Product School, y en 2023 empecé el MBA de la Universidad de Palermo. Terminé la cursada con 9,13 de promedio y en noviembre de 2026 defiendo la tesis: el plan de negocios de Tecla, que además salí a validar en el mercado.',
-    'Empecé en una línea de montaje y estoy terminando un MBA. De la fábrica me quedó mirar el proceso entero y mejorar lo que ya funciona. Del MBA, pensar el negocio detrás de cada decisión de producto. Las dos cosas las uso todos los días, con equipos y con mis manos.',
+    'Empecé en una línea de montaje y estoy terminando un MBA. De la fábrica me quedó mirar el proceso entero y mejorar lo que ya funciona. Del MBA, pensar el negocio detrás de cada decisión de producto. Las dos cosas las uso todos los días: cuando lidero un equipo y cuando llevo algo de cero a producción.',
   ],
   trayectoria: [
     ['2026 – hoy', 'Senior Product Owner', 'Bigbox', 'bigbox'],
