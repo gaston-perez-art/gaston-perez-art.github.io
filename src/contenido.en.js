@@ -4,7 +4,7 @@
 const { SITE } = require('./contenido');
 
 const HOME = {
-  titulo: 'I build products people use.<br><em>With teams, and also from zero to production.</em>',
+  titulo: 'I build products that solve real problems.<br><em>From idea to production.</em>',
   bajada:
     'Eight years doing product. Mercado Libre, Rappi, Henry and Bigbox: e-commerce, marketplaces, delivery and EdTech. And on the side, my own products, taken from idea to production with AI. Today they are used by a Biogénesis Bagó plant, Tecla’s clients and my own family.',
   metricas: [

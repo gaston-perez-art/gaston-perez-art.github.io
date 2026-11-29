@@ -14,7 +14,7 @@ const SITE = {
 };
 
 const HOME = {
-  titulo: 'Construyo productos que se usan.<br><em>En equipo, y también de cero a producción.</em>',
+  titulo: 'Hago productos que resuelven problemas reales.<br><em>De la idea a producción.</em>',
   bajada:
     'Ocho años haciendo producto. Mercado Libre, Rappi, Henry y Bigbox: e-commerce, marketplaces, delivery y EdTech. Y en paralelo, productos propios que llevo de la idea a producción con IA. Hoy los usan una planta de Biogénesis Bagó, los clientes de Tecla y mi propia familia.',
   metricas: [
