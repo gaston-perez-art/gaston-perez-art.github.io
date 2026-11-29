@@ -674,3 +674,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-even
 .dev-b3 { left: -2px; top: 34%; height: 8%; }
 .dev-b4 { right: -2px; top: 26%; height: 12%; }
 .dev-ayuda { text-align: center; font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+
+/* ---------------------------------------------------------------- dispositivo 3D en escritorio: de frente en reposo */
+@media (hover: hover) and (pointer: fine) { .dev-cuerpo { transform: none; } }

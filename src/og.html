@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Imagen de vista previa para LinkedIn y otras redes (1200 × 627). Se genera con:
+     node src/og.js   → escribe img/og.png y img/og-en.png -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 627px; overflow: hidden; background: #0b0b0c; }
+  body { position: relative; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.011em; isolation: isolate; }
+
+  .lava { position: absolute; inset: -20%; z-index: -2; filter: blur(110px); opacity: .42; }
+  .lava i { position: absolute; border-radius: 50%; }
+  .lava i:nth-child(1) { width: 620px; height: 620px; left: 58%; top: 2%; background: #6a4bd8; }
+  .lava i:nth-child(2) { width: 460px; height: 460px; left: 82%; top: 46%; background: #e2674a; }
+  .lava i:nth-child(3) { width: 380px; height: 380px; left: 20%; top: 66%; background: #1d8a5c; }
+  .lava i:nth-child(4) { width: 260px; height: 260px; left: 92%; top: 4%; background: #f3c94e; }
+  body::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  .txt { position: absolute; left: 72px; top: 70px; bottom: 64px; width: 560px; display: flex; flex-direction: column; }
+  .who { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .who span { color: #8e8e93; font-weight: 500; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #79d6a5; box-shadow: 0 0 0 5px rgba(121,214,165,.16); }
+  h1 { margin-top: 64px; font-size: 54px; line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; }
+  h1 em { display: block; margin-top: 10px; font-style: normal; color: #8e8e93; }
+  .marcas { margin-top: auto; display: flex; align-items: center; gap: 34px; }
+  .marcas img { height: 26px; width: auto; filter: brightness(0) invert(1); opacity: .72; }
+  .marcas .bb { height: 21px; }
+  .marcas .hy { height: 17px; }
+  .marcas .ml { height: 30px; }
+  .url { position: absolute; left: 72px; bottom: 26px; font-size: 15px; color: #6e6e73; letter-spacing: 0; display: none; }
+
+  /* Tres teléfonos, el mismo dispositivo 3D del sitio */
+  .devs { position: absolute; right: 34px; top: 0; bottom: 0; width: 520px; perspective: 1800px; }
+  .dev { --dh: 470px; position: absolute; height: var(--dh); width: calc(var(--dh) * .482); }
+  .dev-cuerpo { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .dev-capa, .dev-frente { position: absolute; inset: 0; border-radius: calc(var(--dh) * .075); }
+  .dev-capa { background: linear-gradient(90deg, #3b3c42, #1d1e22 30%, #2a2b30 70%, #43444b); transform: translateZ(var(--z)); }
+  .dev-capa:last-of-type { box-shadow: 0 50px 80px -30px rgba(0,0,0,.75); }
+  .dev-frente { background: #0b0b0d; padding: calc(var(--dh) * .018); transform: translateZ(1px); box-shadow: inset 0 0 0 1.5px #55565d, inset 0 0 0 3px #121215; }
+  .dev-pantalla { width: 100%; height: 100%; border-radius: calc(var(--dh) * .058); overflow: hidden; background: #000; }
+  .dev-pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .dev-brillo { position: absolute; inset: calc(var(--dh) * .018); border-radius: calc(var(--dh) * .058); transform: translateZ(2px); background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.14) 50%, rgba(255,255,255,0) 62%); background-size: 260% 100%; background-position: var(--gx) 0; }
+
+  .d1 { --dh: 410px; left: 10px; top: 136px; }
+  .d1 .dev-cuerpo { transform: rotateY(24deg) rotateX(6deg) rotateZ(-4deg); }
+  .d2 { --dh: 500px; left: 150px; top: 64px; z-index: 2; }
+  .d2 .dev-cuerpo { transform: rotateY(-14deg) rotateX(5deg); }
+  .d3 { --dh: 410px; left: 300px; top: 140px; z-index: 1; }
+  .d3 .dev-cuerpo { transform: rotateY(-30deg) rotateX(6deg) rotateZ(4deg); }
+</style>
+</head>
+<body>
+<div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="txt">
+  <div class="who"><i class="dot"></i>Gastón Pérez <span>· Product Builder</span></div>
+  <h1 id="h"></h1>
+  <div class="marcas">
+    <img class="ml" src="../img/logos/mercadolibre.svg" alt="">
+    <img src="../img/logos/rappi.svg" alt="">
+    <img class="hy" src="../img/logos/henry.svg" alt="">
+    <img class="bb" src="../img/logos/bigbox-negro.png" alt="">
+  </div>
+</div>
+
+<div class="devs" id="devs"></div>
+
+<script>
+  const en = new URLSearchParams(location.search).get('lang') === 'en';
+  document.documentElement.lang = en ? 'en' : 'es';
+  document.getElementById('h').innerHTML = en
+    ? 'I build products<br>that solve<br>real problems.<em>From idea<br>to production.</em>'
+    : 'Hago productos<br>que resuelven<br>problemas reales.<em>De la idea<br>a producción.</em>';
+  const capas = Array.from({ length: 8 }, (_, i) => `<span class="dev-capa" style="--z:${-(i + 1)}px"></span>`).join('');
+  const tel = (cls, img, gx) => `<div class="dev ${cls}" style="--gx:${gx}"><div class="dev-cuerpo">${capas}<div class="dev-frente"><div class="dev-pantalla"><img src="../img/${img}"></div></div><span class="dev-brillo"></span></div></div>`;
+  document.getElementById('devs').innerHTML = tel('d1', 'billetera.png', '10%') + tel('d3', 'tecla.png', '90%') + tel('d2', 'donar.png', '75%');
+</script>
+</body>
+</html>

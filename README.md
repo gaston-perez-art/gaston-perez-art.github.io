@@ -26,6 +26,7 @@ HTML y CSS estáticos, generados con Node sin dependencias. Se publica con GitHu
 src/contenido.js     Todo el texto del sitio en español. Se edita acá.
 src/contenido.en.js  La versión en inglés (se publica en /en/). Mismos slugs: editar los dos.
 src/figuras.js     Diagramas e ilustraciones en SVG.
+src/og.html, og.js   Imagen de vista previa para LinkedIn (img/og.png y og-en.png). Se regenera con node src/og.js.
 src/build.js         Genera index.html, sobre-mi.html, trabajo/ y proyectos/, en español y en en/.
 estilos.css          Estilos. Oscuro por defecto; el botón del menú pasa a claro y lo recuerda.
 demos/               Builds de demo con datos ficticios (Heart, Billetera Hogar).
