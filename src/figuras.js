@@ -14,7 +14,7 @@ const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" marker
 module.exports = (en = false) => {
   const L = (es, eng) => (en ? eng : es);
   return {
-  'loop-bigbox': `<svg viewBox="0 0 640 340" role="img" aria-label="${L('Loop: el regalador compra, el agasajado canjea y agradece, el mensaje se abre el 78% de las veces y el regalador vuelve a comprar', 'Loop: the giver buys, the recipient redeems and says thanks, the message is opened 78% of the time and the giver buys again')}">
+  'loop-bigbox': `<svg viewBox="0 0 640 340" role="img" aria-label="${L('Loop: el regalador compra, el agasajado canjea y agradece, el regalador recibe el mensaje y vuelve a comprar', 'Loop: the giver buys, the recipient redeems and says thanks, the giver gets the message and buys again')}">
     ${defs}
     ${nodo(40, 30, 200, 64, L('Regalador compra', 'Giver buys'), L('el regalo', 'the gift'))}
     ${nodo(400, 30, 200, 64, L('Agasajado canjea', 'Recipient redeems'), L('y vive la experiencia', 'and lives the experience'))}
@@ -24,9 +24,7 @@ module.exports = (en = false) => {
     ${flecha('M500 100 L500 232')}
     ${flecha('M394 272 L248 272')}
     ${flecha('M140 234 L140 102')}
-    <text x="320" y="262" text-anchor="middle" class="s-big">78%</text>
-    <text x="320" y="296" text-anchor="middle" class="s-m">${L('tasa de apertura', 'open rate')}</text>
-    <text x="320" y="176" text-anchor="middle" class="s-m">${L('recompra 1,4% → 3,4%', 'repurchase 1.4% → 3.4%')}</text>
+    <text x="320" y="176" text-anchor="middle" class="s-m">${L('el loop que trae la recompra', 'the loop that drives repurchase')}</text>
   </svg>`,
 
   'reputacion-ml': `<svg viewBox="0 0 640 260" role="img" aria-label="${L('Métricas de operación se comparan contra umbrales y definen beneficios o penalizaciones', 'Operational metrics are compared against thresholds and define benefits or penalties')}">

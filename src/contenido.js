@@ -18,10 +18,10 @@ const HOME = {
   bajada:
     'Ocho años haciendo producto. Mercado Libre, Rappi, Henry y Bigbox: e-commerce, marketplaces, delivery y EdTech. Y en paralelo, productos propios que llevo de la idea a producción con IA. Hoy los usan una planta de Biogénesis Bagó, los clientes de Tecla y mi propia familia.',
   metricas: [
-    { valor: '4,5%', antes: '2,58%', texto: 'Conversión end-to-end con personalización, en un mes', donde: 'Bigbox' },
-    { valor: '3,4%', antes: '1,4%', texto: 'Recompra con un loop de agradecimiento. El objetivo era 2%', donde: 'Bigbox' },
     { valor: '75–80%', texto: 'Consultas de sellers resueltas por un agente con IA', donde: 'Mercado Libre' },
     { valor: '−35%', texto: 'Costo operativo de corrección con la API de OpenAI', donde: 'Henry' },
+    { valor: '+50%', texto: 'Eficiencia en el procesamiento de facturas con IA', donde: 'Henry' },
+    { valor: 'Top 5', texto: 'Proyectos que mejoraron la rentabilidad de la compañía', donde: 'Rappi' },
   ],
   principios: [
     ['Primero, el problema.', 'No arranco por la tecnología. Arranco por alguien concreto y lo que le cuesta: un inspector de seguridad, una docente, una entrenadora, un familiar.'],
@@ -43,7 +43,7 @@ const CASOS = [
     nombre: 'Bigbox',
     periodo: '2026 – hoy',
     color: 'violeta',
-    portada: { valor: '1,4% → 3,4%', texto: 'recompra' },
+    portada: { valor: '5 países', texto: 'e-commerce B2C en LatAm' },
     titulo: 'De un catálogo de regalos a un marketplace que aprende de cada usuario',
     bajada:
       'Soy dueño end-to-end del e-commerce B2C de Bigbox en cinco países de LatAm. El desafío era doble: el que compra no es el que disfruta, y la compañía no tenía ciclo de vida de producto.',
@@ -53,22 +53,16 @@ const CASOS = [
       ['Alcance', 'Argentina, México, Chile, Perú y Uruguay. Compra, canje y back office'],
       ['Con', 'Growth B2C, CX, COO, CTO y CEO'],
     ],
-    resultados: [
-      ['3,4%', 'recompra, desde 1,4%. El objetivo era 2%'],
-      ['4,5%', 'conversión end-to-end, desde 2,58%, en un mes'],
-      ['86,6%', 'conversión de la búsqueda por fecha. El objetivo era 50%'],
-      ['80%', 'de consultas resueltas por el chat, con NPS 4,7'],
-    ],
     cuerpo: [
       ['h', 'Dos usuarios, un solo producto'],
       ['p', 'Bigbox vende experiencias para regalar. El regalador compra; el agasajado, que recibe el regalo, elige y canjea la experiencia. Son dos personas distintas, con dos momentos distintos, y el negocio solo veía al primero.'],
       ['p', 'Definí la visión de producto: pasar de un catálogo cerrado de boxes a un marketplace de experiencias con oferta personalizada según el comportamiento de cada usuario. Trabajo sobre tres superficies: la compra, desde el descubrimiento hasta el checkout; el canje del agasajado, con perfil propio; y el back office.'],
-      ['decision', 'Recompra: cerrar el loop entre quien recibe y quien regala', 'Entré con un objetivo: subir la recompra de 1,4% a 2%. El agasajado vivía la experiencia y el regalador nunca se enteraba de cómo había salido. Construí un loop de agradecimiento: el agasajado le escribe al regalador, el mensaje se abre el 78% de las veces y lo devuelve al sitio con un motivo concreto para volver a comprar. La recompra llegó a 3,4%.'],
+      ['decision', 'Recompra: cerrar el loop entre quien recibe y quien regala', 'Entré con un objetivo: que el que regala vuelva a comprar. El agasajado vivía la experiencia y el regalador nunca se enteraba de cómo había salido. Construí un loop de agradecimiento: el agasajado le escribe al regalador, y ese mensaje lo devuelve al sitio con un motivo concreto para volver a comprar. La recompra superó el objetivo.'],
       ['fig', 'loop-bigbox', 'El loop de agradecimiento entre agasajado y regalador.'],
-      ['decision', 'Conversión: del catálogo fijo a la oferta personalizada', 'Ejecuté el pasaje al marketplace dinámico. Los algoritmos de personalización llevaron la conversión end-to-end de 2,58% a 4,5% en el primer mes.'],
-      ['decision', 'Búsqueda por fecha: unir oferta y demanda en el momento de decidir', 'Lancé la búsqueda de actividades por fecha. El objetivo era 50% de conversión; el resultado fue 86,6%.'],
+      ['decision', 'Conversión: del catálogo fijo a la oferta personalizada', 'Ejecuté el pasaje al marketplace dinámico. Con algoritmos de personalización, cada usuario ve una oferta armada según su comportamiento. La conversión end-to-end subió desde el primer mes.'],
+      ['decision', 'Búsqueda por fecha: unir oferta y demanda en el momento de decidir', 'Lancé la búsqueda de actividades por fecha, para el que ya sabe cuándo quiere ir. Superó el objetivo de conversión.'],
       ['decision', 'El agasajado como comprador', 'Abrí una línea de ingresos nueva con un flujo de upselling en el momento del canje. El agasajado era un usuario que nunca se monetizaba; ahora puede comprar. Revenue incremental de alto margen, sin degradar la experiencia de redención.', 'Cualquier fricción en el canje pega en la satisfacción del regalo. El upselling se diseñó para no interponerse.'],
-      ['decision', 'Atención: resolver sin agente, sin bajar la satisfacción', 'Implementé un chat conversacional en el sitio: absorbe 8 de cada 10 consultas sin llegar a un agente, con NPS 4,7.'],
+      ['decision', 'Atención: resolver sin agente, sin bajar la satisfacción', 'Implementé un chat conversacional en el sitio: resuelve la mayoría de las consultas sin llegar a un agente, y la satisfacción se sostuvo.'],
       ['h', 'Ordenar cómo se construye'],
       ['p', 'La compañía no tenía ciclo de vida de producto. Instalé PRDs, discovery continuo, un proceso de diseño e iteración post-release, y migré un Scrum que ya no servía a Kanban. Defino el roadmap por quarter y por half.'],
     ],

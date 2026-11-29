@@ -23,7 +23,7 @@ const UI = {
     leerCaso: 'Leer el caso', verProyecto: 'Ver el proyecto', paraCliente: 'Para un cliente', girar: 'Arrastrá para girarlo', tradeoff: 'A cambio',
     herramientas: 'Herramientas', siguiente: 'Siguiente', trabajo: 'Trabajo', proyectos: 'Proyectos',
     notaEmpresa: 'Contado sin pantallas ni datos internos: la interfaz de la portada es una ilustración. Las métricas son las que comparto públicamente en mi perfil.',
-    avail: 'Buenos Aires · abierto a nuevas conversaciones', verCasos: 'Ver casos', verConstrui: 'Ver lo que construí', empresas: 'Empresas', impacto: 'Impacto',
+    verCasos: 'Ver casos', verConstrui: 'Ver lo que construí', empresas: 'Empresas', impacto: 'Impacto',
     secTrabajo: ['01 · Trabajo', 'Producto en empresas que operan a escala', 'Cuatro casos contados por sus decisiones: qué problema había, qué elegí, qué resigné y qué pasó.'],
     secProyectos: ['02 · Proyectos', 'Productos propios y para clientes', (n) => `${n} productos. Cada uno nació de un problema real de una persona u organización concreta. Y cada uno tiene una decisión que lo define.`],
     numeros: { 5: 'Cinco', 6: 'Seis', 7: 'Siete' },
@@ -49,7 +49,7 @@ const UI = {
     leerCaso: 'Read the case', verProyecto: 'See the project', paraCliente: 'For a client', girar: 'Drag to rotate it', tradeoff: 'The cost',
     herramientas: 'Tools', siguiente: 'Next', trabajo: 'Work', proyectos: 'Projects',
     notaEmpresa: 'Told without internal screens or data: the interface on the cover is an illustration. The metrics are the ones I share publicly on my profile.',
-    avail: 'Buenos Aires · open to new conversations', verCasos: 'See cases', verConstrui: 'See what I built', empresas: 'Companies', impacto: 'Impact',
+    verCasos: 'See cases', verConstrui: 'See what I built', empresas: 'Companies', impacto: 'Impact',
     secTrabajo: ['01 · Work', 'Product at companies operating at scale', 'Four cases told through their decisions: what the problem was, what I chose, what I gave up and what happened.'],
     secProyectos: ['02 · Projects', 'My own products, and for clients', (n) => `${n} products. Each one was born from a real problem of a specific person or organization. And each one has a decision that defines it.`],
     numeros: { 5: 'Five', 6: 'Six', 7: 'Seven' },
@@ -461,7 +461,6 @@ ${body}
     const body = `
 <div class="hero-wrap"><div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <section class="hero w-wide">
-  <p class="avail"><span class="dot"></span>${t.avail}</p>
   <h1 class="display lines">${HOME.titulo.split('<br>').map((l, i) => `<span class="ln"><span style="--i:${i}">${l}</span></span>`).join('')}</h1>
   <p class="lede">${esc(HOME.bajada)}</p>
   <p class="cta-row"><a class="btn" href="#trabajo">${t.verCasos}</a><a class="btn btn-ghost" href="#proyectos">${t.verConstrui}</a></p>

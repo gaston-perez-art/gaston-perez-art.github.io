@@ -8,10 +8,10 @@ const HOME = {
   bajada:
     'Eight years doing product. Mercado Libre, Rappi, Henry and Bigbox: e-commerce, marketplaces, delivery and EdTech. And on the side, my own products, taken from idea to production with AI. Today they are used by a Biogénesis Bagó plant, Tecla’s clients and my own family.',
   metricas: [
-    { valor: '4.5%', antes: '2.58%', texto: 'End-to-end conversion with personalization, in one month', donde: 'Bigbox' },
-    { valor: '3.4%', antes: '1.4%', texto: 'Repurchase with a thank-you loop. The goal was 2%', donde: 'Bigbox' },
     { valor: '75–80%', texto: 'Seller inquiries resolved by an AI agent', donde: 'Mercado Libre' },
     { valor: '−35%', texto: 'Grading operating cost with the OpenAI API', donde: 'Henry' },
+    { valor: '+50%', texto: 'Invoice processing efficiency with AI', donde: 'Henry' },
+    { valor: 'Top 5', texto: 'Projects that improved company profitability', donde: 'Rappi' },
   ],
   principios: [
     ['The problem first.', 'I do not start with the technology. I start with someone specific and what they struggle with: a safety inspector, a teacher, a coach, a relative.'],
@@ -28,7 +28,7 @@ const CASOS = [
     nombre: 'Bigbox',
     periodo: '2026 – today',
     color: 'violeta',
-    portada: { valor: '1.4% → 3.4%', texto: 'repurchase' },
+    portada: { valor: '5 countries', texto: 'B2C e-commerce in LatAm' },
     titulo: 'From a gift catalog to a marketplace that learns from every user',
     bajada:
       'I own Bigbox’s B2C e-commerce end to end across five LatAm countries. The challenge was twofold: the buyer is not the one who enjoys the gift, and the company had no product lifecycle.',
@@ -38,22 +38,16 @@ const CASOS = [
       ['Scope', 'Argentina, Mexico, Chile, Peru and Uruguay. Purchase, redemption and back office'],
       ['With', 'B2C Growth, CX, COO, CTO and CEO'],
     ],
-    resultados: [
-      ['3.4%', 'repurchase, up from 1.4%. The goal was 2%'],
-      ['4.5%', 'end-to-end conversion, up from 2.58%, in one month'],
-      ['86.6%', 'conversion on search by date. The goal was 50%'],
-      ['80%', 'of inquiries resolved by chat, with a 4.7 NPS'],
-    ],
     cuerpo: [
       ['h', 'Two users, one product'],
       ['p', 'Bigbox sells experiences as gifts. The giver buys; the recipient chooses and redeems the experience. They are two different people at two different moments, and the business only saw the first one.'],
       ['p', 'I defined the product vision: move from a closed catalog of boxes to an experience marketplace with offers personalized by each user’s behavior. I work on three surfaces: purchase, from discovery to checkout; redemption, with its own recipient profile; and the back office.'],
-      ['decision', 'Repurchase: closing the loop between recipient and giver', 'I came in with one goal: lift repurchase from 1.4% to 2%. The recipient lived the experience and the giver never heard how it went. I built a thank-you loop: the recipient writes to the giver, the message is opened 78% of the time and brings the giver back to the site with a concrete reason to buy again. Repurchase reached 3.4%.'],
+      ['decision', 'Repurchase: closing the loop between recipient and giver', 'I came in with one goal: get givers to buy again. The recipient lived the experience and the giver never heard how it went. I built a thank-you loop: the recipient writes to the giver, and that message brings the giver back to the site with a concrete reason to buy again. Repurchase beat the goal.'],
       ['fig', 'loop-bigbox', 'The thank-you loop between recipient and giver.'],
-      ['decision', 'Conversion: from a fixed catalog to personalized offers', 'I led the move to a dynamic marketplace. Personalization algorithms took end-to-end conversion from 2.58% to 4.5% in the first month.'],
-      ['decision', 'Search by date: matching supply and demand at the moment of choice', 'I launched activity search by date. The goal was 50% conversion; the result was 86.6%.'],
+      ['decision', 'Conversion: from a fixed catalog to personalized offers', 'I led the move to a dynamic marketplace. With personalization algorithms, each user sees offers shaped by their behavior. End-to-end conversion went up from the first month.'],
+      ['decision', 'Search by date: matching supply and demand at the moment of choice', 'I launched activity search by date, for people who already know when they want to go. It beat its conversion goal.'],
       ['decision', 'The recipient as a buyer', 'I opened a new revenue line with an upselling flow at redemption. The recipient was a user who was never monetized; now they can buy. High-margin incremental revenue, without hurting the redemption experience.', 'Any friction at redemption hits gift satisfaction. The upsell was designed to stay out of the way.'],
-      ['decision', 'Support: resolve without an agent, without lowering satisfaction', 'I shipped a conversational chat on the site: it handles 8 out of 10 inquiries without reaching an agent, with a 4.7 NPS.'],
+      ['decision', 'Support: resolve without an agent, without lowering satisfaction', 'I shipped a conversational chat on the site: it resolves most inquiries without reaching an agent, and satisfaction held.'],
       ['h', 'Setting up how we build'],
       ['p', 'The company had no product lifecycle. I introduced PRDs, continuous discovery, a design process and post-release iteration, and moved a Scrum setup that no longer worked to Kanban. I set the roadmap by quarter and by half.'],
     ],
