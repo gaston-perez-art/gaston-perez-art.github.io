@@ -10,10 +10,10 @@ const detalle = require('./detalle');
 
 const ROOT = path.join(__dirname, '..');
 // Versión de los estilos: cambia con cada edición, así el navegador nunca mezcla una página nueva con estilos viejos.
-// Medición con Google Analytics 4. Vacío = sin medición. Se completa con el ID de la propiedad del portfolio (G-XXXXXXXXXX).
-const GA_ID = '';
-const GA = GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>` : '';
+// Medición: Google Tag Manager (contenedor del portfolio, con GA4 adentro). Vacío = sin medición.
+const GTM_ID = 'GTM-M3VL7B3V';
+const GA = GTM_ID ? `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>` : '';
 const VERSION_CSS = require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, 'estilos.css'))).digest('hex').slice(0, 8);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
