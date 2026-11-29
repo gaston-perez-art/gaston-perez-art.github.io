@@ -17,21 +17,22 @@
   .lava i:nth-child(4) { width: 260px; height: 260px; left: 92%; top: 4%; background: #f3c94e; }
   body::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-  .txt { position: absolute; left: 72px; top: 70px; bottom: 64px; width: 560px; display: flex; flex-direction: column; }
-  .who { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .txt { position: absolute; left: 72px; top: 64px; bottom: 60px; width: 600px; display: flex; flex-direction: column; }
+  .who { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; letter-spacing: -0.02em; }
   .who span { color: #8e8e93; font-weight: 500; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: #79d6a5; box-shadow: 0 0 0 5px rgba(121,214,165,.16); }
-  h1 { margin-top: 64px; font-size: 54px; line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; }
+  h1 { margin-top: 56px; font-size: 60px; line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; }
   h1 em { display: block; margin-top: 10px; font-style: normal; color: #8e8e93; }
-  .marcas { margin-top: auto; display: flex; align-items: center; gap: 34px; }
-  .marcas img { height: 26px; width: auto; filter: brightness(0) invert(1); opacity: .72; }
-  .marcas .bb { height: 21px; }
-  .marcas .hy { height: 17px; }
-  .marcas .ml { height: 30px; }
+  .marcas { margin-top: auto; display: flex; align-items: center; gap: 14px; }
+  .marca { height: 64px; padding: 0 24px; border-radius: 16px; display: flex; align-items: center; box-shadow: 0 18px 36px -18px rgba(0,0,0,.6); }
+  .marca img { display: block; width: auto; }
+  .m-ml { background: #ffe600; } .m-ml img { height: 38px; }
+  .m-rp { background: #ff441f; } .m-rp img { height: 30px; }
+  .m-bb { background: #f1f0ec; } .m-bb img { height: 26px; }
   .url { position: absolute; left: 72px; bottom: 26px; font-size: 15px; color: #6e6e73; letter-spacing: 0; display: none; }
 
   /* Tres teléfonos, el mismo dispositivo 3D del sitio */
-  .devs { position: absolute; right: 34px; top: 0; bottom: 0; width: 520px; perspective: 1800px; }
+  .devs { position: absolute; right: 0; top: 0; bottom: 0; width: 560px; perspective: 1800px; }
   .dev { --dh: 470px; position: absolute; height: var(--dh); width: calc(var(--dh) * .482); }
   .dev-cuerpo { position: absolute; inset: 0; transform-style: preserve-3d; }
   .dev-capa, .dev-frente { position: absolute; inset: 0; border-radius: calc(var(--dh) * .075); }
@@ -42,11 +43,11 @@
   .dev-pantalla img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .dev-brillo { position: absolute; inset: calc(var(--dh) * .018); border-radius: calc(var(--dh) * .058); transform: translateZ(2px); background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.14) 50%, rgba(255,255,255,0) 62%); background-size: 260% 100%; background-position: var(--gx) 0; }
 
-  .d1 { --dh: 410px; left: 10px; top: 136px; }
+  .d1 { --dh: 500px; left: 6px; top: 150px; }
   .d1 .dev-cuerpo { transform: rotateY(24deg) rotateX(6deg) rotateZ(-4deg); }
-  .d2 { --dh: 500px; left: 150px; top: 64px; z-index: 2; }
+  .d2 { --dh: 600px; left: 150px; top: 58px; z-index: 2; }
   .d2 .dev-cuerpo { transform: rotateY(-14deg) rotateX(5deg); }
-  .d3 { --dh: 410px; left: 300px; top: 140px; z-index: 1; }
+  .d3 { --dh: 500px; left: 340px; top: 160px; z-index: 1; }
   .d3 .dev-cuerpo { transform: rotateY(-30deg) rotateX(6deg) rotateZ(4deg); }
 </style>
 </head>
@@ -57,10 +58,9 @@
   <div class="who"><i class="dot"></i>Gastón Pérez <span>· Product Builder</span></div>
   <h1 id="h"></h1>
   <div class="marcas">
-    <img class="ml" src="../img/logos/mercadolibre.svg" alt="">
-    <img src="../img/logos/rappi.svg" alt="">
-    <img class="hy" src="../img/logos/henry.svg" alt="">
-    <img class="bb" src="../img/logos/bigbox-negro.png" alt="">
+    <span class="marca m-ml"><img src="../img/logos/mercadolibre.svg" alt=""></span>
+    <span class="marca m-rp"><img src="../img/logos/rappi.svg" alt=""></span>
+    <span class="marca m-bb"><img src="../img/logos/bigbox-negro.png" alt=""></span>
   </div>
 </div>
 
@@ -74,7 +74,7 @@
     : 'Hago productos<br>que resuelven<br>problemas reales.<em>De la idea<br>a producción.</em>';
   const capas = Array.from({ length: 8 }, (_, i) => `<span class="dev-capa" style="--z:${-(i + 1)}px"></span>`).join('');
   const tel = (cls, img, gx) => `<div class="dev ${cls}" style="--gx:${gx}"><div class="dev-cuerpo">${capas}<div class="dev-frente"><div class="dev-pantalla"><img src="../img/${img}"></div></div><span class="dev-brillo"></span></div></div>`;
-  document.getElementById('devs').innerHTML = tel('d1', 'billetera.png', '10%') + tel('d3', 'tecla.png', '90%') + tel('d2', 'donar.png', '75%');
+  document.getElementById('devs').innerHTML = tel('d1', 'billetera.png', '10%') + tel('d3', 'heart.png', '90%') + tel('d2', 'tecla.png', '75%');
 </script>
 </body>
 </html>
