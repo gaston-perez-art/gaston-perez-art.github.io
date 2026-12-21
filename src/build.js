@@ -41,7 +41,7 @@ const UI = {
     ciudad: 'Buenos Aires, Argentina', tldr: 'En 30 segundos', funciones: 'Qué se puede hacer', arquitectura: 'Cómo está construido', decisiones: 'Cómo lo pensé',
     secProceso: ['03 · Proceso', 'Cómo trabajo'],
     homeTitle: 'Gastón Pérez · Product Builder',
-    homeDesc: 'Senior Product Manager y Product Builder. Casos de producto en Mercado Libre, Rappi, Henry y Bigbox, y los productos que construyo de punta a punta.',
+    homeDesc: 'Gastón Pérez, Senior Product Manager y Product Builder. Casos de producto en Mercado Libre, Rappi, Henry y Bigbox, y los productos que construyo de punta a punta.',
     sobreEyebrow: 'Sobre mí · MBA', sobreH1: 'Hago producto desde hace <em>ocho años</em>.',
     trayectoria: 'Trayectoria', formacion: 'Formación y más', escribime: 'Escribime', sobreTitle: 'Sobre mí · Gastón Pérez',
   },
@@ -67,7 +67,7 @@ const UI = {
     ciudad: 'Buenos Aires, Argentina', tldr: 'In 30 seconds', funciones: 'What you can do', arquitectura: 'How it is built', decisiones: 'How I thought it through',
     secProceso: ['03 · Process', 'How I work'],
     homeTitle: 'Gastón Pérez · Product Builder',
-    homeDesc: 'Senior Product Manager and Product Builder. Product cases at Mercado Libre, Rappi, Henry and Bigbox, and the products I build end to end.',
+    homeDesc: 'Gastón Pérez, Senior Product Manager and Product Builder. Product cases at Mercado Libre, Rappi, Henry and Bigbox, and the products I build end to end.',
     sobreEyebrow: 'About · MBA', sobreH1: 'I have been doing product for <em>eight years</em>.',
     trayectoria: 'Experience', formacion: 'Education and more', escribime: 'Write to me', sobreTitle: 'About · Gastón Pérez',
   },
@@ -86,6 +86,40 @@ function generar(lang) {
   const principales = empresas.filter((c) => !c.menor);
   const comienzos = empresas.filter((c) => c.menor);
   const propios = CASOS.filter((c) => c.tipo === 'propio');
+
+  // URL pública de una página: la home va en / (sin index.html), así hay una sola dirección por página.
+  const urlDe = (lng, rel) => `${SITE.url}/${lng === 'es' ? '' : 'en/'}${rel === 'index.html' ? '' : rel}`;
+
+  // Datos estructurados para Google: quién es la persona detrás del sitio.
+  const jsonLd = () => {
+    const datos = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${SITE.url}/#persona`,
+          name: SITE.nombre,
+          jobTitle: 'Senior Product Manager',
+          description: t.homeDesc,
+          url: `${SITE.url}/`,
+          worksFor: { '@type': 'Organization', name: 'Bigbox' },
+          alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de Palermo' },
+          address: { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+          knowsLanguage: ['es', 'en'],
+          sameAs: [SITE.linkedin.replace('://linkedin.com', '://www.linkedin.com'), SITE.github, SITE.adplist],
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE.url}/#sitio`,
+          name: SITE.nombre,
+          url: `${SITE.url}/`,
+          inLanguage: lang,
+          author: { '@id': `${SITE.url}/#persona` },
+        },
+      ],
+    };
+    return `<script type="application/ld+json">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>`;
+  };
 
   // rel: ruta de la página dentro del idioma (ej. "trabajo/bigbox.html").
   function layout({ title, description, body, rel, active = '', conContacto = false }) {
@@ -110,7 +144,7 @@ ${HEAD_TEMA}
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${lang === 'es' ? 'es_AR' : 'en_US'}">
-<meta property="og:url" content="${SITE.url}/${lang === 'es' ? '' : 'en/'}${rel === 'index.html' ? '' : rel}">
+<meta property="og:url" content="${urlDe(lang, rel)}">
 <meta property="og:site_name" content="Gastón Pérez">
 <meta property="og:image" content="${SITE.url}/img/${lang === 'es' ? 'og.png' : 'og-en.png'}">
 <meta property="og:image:width" content="2400">
@@ -119,13 +153,16 @@ ${HEAD_TEMA}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE.url}/img/${lang === 'es' ? 'og.png' : 'og-en.png'}">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="alternate" hreflang="es" href="${SITE.url}/${rel}">
-<link rel="alternate" hreflang="en" href="${SITE.url}/en/${rel}">
+<link rel="canonical" href="${urlDe(lang, rel)}">
+<link rel="alternate" hreflang="es" href="${urlDe('es', rel)}">
+<link rel="alternate" hreflang="en" href="${urlDe('en', rel)}">
+<link rel="alternate" hreflang="x-default" href="${urlDe('es', rel)}">
 <link rel="icon" href="${a}img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${a}estilos.css?v=${VERSION_CSS}">
+${rel === 'index.html' ? jsonLd() : ''}
 ${GA}
 </head>
 <body>
@@ -475,6 +512,7 @@ ${body}
     const body = `
 <div class="hero-wrap"><div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <section class="hero w-wide">
+  <p class="eyebrow">${esc(SITE.nombre)} · ${esc(SITE.rol)}</p>
   <h1 class="display lines">${HOME.titulo.split('<br>').map((l, i) => `<span class="ln"><span style="--i:${i}">${l}</span></span>`).join('')}</h1>
   <p class="lede">${esc(HOME.bajada)}</p>
   <p class="cta-row"><a class="btn" href="#trabajo">${t.verCasos}</a><a class="btn btn-ghost" href="#proyectos">${t.verConstrui}</a></p>
@@ -557,7 +595,24 @@ ${contacto()}`;
   empresas.forEach((c, i, l) => fs.writeFileSync(path.join(dir, 'trabajo', `${c.slug}.html`), externosOk(paginaCaso(c, i, l), c.slug)));
   propios.forEach((c, i, l) => fs.writeFileSync(path.join(dir, 'proyectos', `${c.slug}.html`), externosOk(paginaCaso(c, i, l), c.slug)));
   console.log(`OK ${lang}: index, sobre-mi, ${empresas.length} casos, ${propios.length} proyectos`);
+  return ['index.html', 'sobre-mi.html', ...empresas.map((c) => `trabajo/${c.slug}.html`), ...propios.map((c) => `proyectos/${c.slug}.html`)].map((rel) => ({ rel, url: urlDe(lang, rel), urlDe }));
 }
 
-generar('es');
-generar('en');
+const paginas = [...generar('es'), ...generar('en')];
+
+// sitemap.xml: todas las páginas, cada una con su par en el otro idioma.
+const { SITE } = require('./contenido');
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${paginas
+  .map(({ rel, url, urlDe }) => `  <url>
+    <loc>${url}</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="${urlDe('es', rel)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${urlDe('en', rel)}"/>
+  </url>`)
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+console.log(`OK sitemap.xml (${paginas.length} páginas) y robots.txt`);
